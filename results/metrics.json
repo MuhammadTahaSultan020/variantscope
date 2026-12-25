@@ -1,0 +1,81 @@
+{
+  "Logistic regression": {
+    "random_split": {
+      "auroc": 0.7492,
+      "auprc": 0.6296,
+      "mcc_at_0.5": 0.3599
+    },
+    "gene_disjoint": {
+      "auroc": 0.7474,
+      "auprc": 0.625,
+      "mcc_at_0.5": 0.3575
+    },
+    "auroc_leakage_gap": 0.0018
+  },
+  "Random forest": {
+    "random_split": {
+      "auroc": 0.7084,
+      "auprc": 0.5914,
+      "mcc_at_0.5": 0.3029
+    },
+    "gene_disjoint": {
+      "auroc": 0.7003,
+      "auprc": 0.5806,
+      "mcc_at_0.5": 0.2873
+    },
+    "auroc_leakage_gap": 0.0081
+  },
+  "LightGBM": {
+    "random_split": {
+      "auroc": 0.7679,
+      "auprc": 0.6692,
+      "mcc_at_0.5": 0.3884
+    },
+    "gene_disjoint": {
+      "auroc": 0.7571,
+      "auprc": 0.6537,
+      "mcc_at_0.5": 0.3742
+    },
+    "auroc_leakage_gap": 0.0108
+  },
+  "Gene-identity null": {
+    "random_split": {
+      "auroc": 0.916,
+      "auprc": 0.8507,
+      "mcc_at_0.5": 0.7023
+    },
+    "gene_disjoint": {
+      "auroc": 0.4868,
+      "auprc": 0.3739,
+      "mcc_at_0.5": 0.0
+    },
+    "auroc_leakage_gap": 0.4292
+  },
+  "cancer_gene_subset_lightgbm_gene_disjoint": {
+    "genes_present": [
+      "APC",
+      "ATM",
+      "BRAF",
+      "BRCA1",
+      "BRCA2",
+      "CDH1",
+      "CHEK2",
+      "KRAS",
+      "MLH1",
+      "MSH2",
+      "NF1",
+      "PALB2",
+      "PIK3CA",
+      "PTEN",
+      "RB1",
+      "SMAD4",
+      "STK11",
+      "TP53",
+      "VHL"
+    ],
+    "variants": 2418,
+    "auroc": 0.7265,
+    "auprc": 0.832,
+    "mcc_at_0.5": 0.3328
+  }
+}
