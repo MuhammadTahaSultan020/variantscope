@@ -1,0 +1,19 @@
+{
+  "source": "UniProt reviewed human proteome (canonical + isoforms)",
+  "downloaded": "2026-12-25",
+  "canonical_entries": 20429,
+  "total_sequences": 42560,
+  "variants_total": 67382,
+  "variants_matched": 66133,
+  "match_rate": 0.9815,
+  "match_types": {
+    "primary": 62756,
+    "isoform": 3168,
+    "unmatched": 1249,
+    "alias": 209
+  },
+  "genes_matched": 7422,
+  "unique_accessions": 7646,
+  "label_balance_matched": 0.3862,
+  "label_balance_unmatched": 0.1505
+}
