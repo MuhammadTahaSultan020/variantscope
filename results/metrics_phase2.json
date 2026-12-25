@@ -1,0 +1,180 @@
+{
+  "n_variants": 66133,
+  "n_genes": 7422,
+  "zero_shot_wt_log_odds": {
+    "auroc": 0.6443,
+    "auprc": 0.611
+  },
+  "chromosome_folds": [
+    [
+      "1",
+      "16",
+      "10",
+      "13"
+    ],
+    [
+      "2",
+      "7",
+      "6",
+      "20",
+      "Y",
+      "MT"
+    ],
+    [
+      "X",
+      "3",
+      "5",
+      "4",
+      "21"
+    ],
+    [
+      "17",
+      "11",
+      "15",
+      "8",
+      "18"
+    ],
+    [
+      "12",
+      "19",
+      "9",
+      "14",
+      "22"
+    ]
+  ],
+  "A_phase1_only + LightGBM": {
+    "random_split": {
+      "auroc": 0.7751,
+      "auprc": 0.6835,
+      "mcc_at_0.5": 0.3965
+    },
+    "gene_disjoint": {
+      "auroc": 0.7681,
+      "auprc": 0.6733,
+      "mcc_at_0.5": 0.3865
+    },
+    "chromosome_holdout": {
+      "auroc": 0.7682,
+      "auprc": 0.6733,
+      "mcc_at_0.5": 0.3906
+    },
+    "auroc_leakage_gap": 0.007
+  },
+  "A_phase1_only + MLP": {
+    "random_split": {
+      "auroc": 0.7674,
+      "auprc": 0.6738,
+      "mcc_at_0.5": 0.3855
+    },
+    "gene_disjoint": {
+      "auroc": 0.7651,
+      "auprc": 0.6686,
+      "mcc_at_0.5": 0.3737
+    },
+    "chromosome_holdout": {
+      "auroc": 0.7674,
+      "auprc": 0.6727,
+      "mcc_at_0.5": 0.3775
+    },
+    "auroc_leakage_gap": 0.0023
+  },
+  "B_esm_only + LightGBM": {
+    "random_split": {
+      "auroc": 0.9447,
+      "auprc": 0.9204,
+      "mcc_at_0.5": 0.7339
+    },
+    "gene_disjoint": {
+      "auroc": 0.8913,
+      "auprc": 0.8434,
+      "mcc_at_0.5": 0.594
+    },
+    "chromosome_holdout": {
+      "auroc": 0.8879,
+      "auprc": 0.8394,
+      "mcc_at_0.5": 0.5893
+    },
+    "auroc_leakage_gap": 0.0534
+  },
+  "B_esm_only + MLP": {
+    "random_split": {
+      "auroc": 0.9146,
+      "auprc": 0.8752,
+      "mcc_at_0.5": 0.6602
+    },
+    "gene_disjoint": {
+      "auroc": 0.8511,
+      "auprc": 0.7964,
+      "mcc_at_0.5": 0.5408
+    },
+    "chromosome_holdout": {
+      "auroc": 0.8568,
+      "auprc": 0.7999,
+      "mcc_at_0.5": 0.529
+    },
+    "auroc_leakage_gap": 0.0635
+  },
+  "C_combined + LightGBM": {
+    "random_split": {
+      "auroc": 0.9463,
+      "auprc": 0.9221,
+      "mcc_at_0.5": 0.7384
+    },
+    "gene_disjoint": {
+      "auroc": 0.896,
+      "auprc": 0.8496,
+      "mcc_at_0.5": 0.6061
+    },
+    "chromosome_holdout": {
+      "auroc": 0.8926,
+      "auprc": 0.8459,
+      "mcc_at_0.5": 0.5994
+    },
+    "auroc_leakage_gap": 0.0503
+  },
+  "C_combined + MLP": {
+    "random_split": {
+      "auroc": 0.9148,
+      "auprc": 0.8749,
+      "mcc_at_0.5": 0.662
+    },
+    "gene_disjoint": {
+      "auroc": 0.8613,
+      "auprc": 0.8078,
+      "mcc_at_0.5": 0.5513
+    },
+    "chromosome_holdout": {
+      "auroc": 0.8624,
+      "auprc": 0.8027,
+      "mcc_at_0.5": 0.5537
+    },
+    "auroc_leakage_gap": 0.0535
+  },
+  "cancer_gene_subset_combined_lightgbm_gene_disjoint": {
+    "genes_present": [
+      "APC",
+      "ATM",
+      "BRAF",
+      "BRCA1",
+      "BRCA2",
+      "CDH1",
+      "CHEK2",
+      "KRAS",
+      "MLH1",
+      "MSH2",
+      "NF1",
+      "PALB2",
+      "PIK3CA",
+      "PTEN",
+      "RB1",
+      "SMAD4",
+      "STK11",
+      "TP53",
+      "VHL"
+    ],
+    "variants": 2418,
+    "auroc": 0.9074,
+    "auprc": 0.9475,
+    "mcc_at_0.5": 0.5329
+  }
+}
