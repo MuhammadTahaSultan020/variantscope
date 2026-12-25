@@ -3,6 +3,9 @@
 **Muhammad Taha Sultan** · BS Bioinformatics, Quaid-i-Azam University, Islamabad
 [Website](https://muhammadtahasultan020.github.io/) · [GitHub](https://github.com/MuhammadTahaSultan020) · [ORCID](https://orcid.org/0009-0004-8849-6334)
 
+**Live demo:** https://muhammadtahasultan020.github.io/variantscope.html — ESM2 + LightGBM inference running entirely in your browser (ONNX Runtime Web); no variant data leaves the page.
+
+
 VariantScope predicts whether a missense variant is pathogenic or benign, and —
 just as importantly — measures how much of that prediction is real signal
 versus **gene-identity leakage**. Most published evaluations split variants
