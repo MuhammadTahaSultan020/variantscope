@@ -1,0 +1,12 @@
+name: variantscope
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - pandas==2.2.3
+      - scikit-learn==1.5.2
+      - lightgbm==4.5.0
+      - matplotlib==3.9.2
