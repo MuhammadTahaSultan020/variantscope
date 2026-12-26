@@ -19,7 +19,7 @@ in is highly predictive. This project quantifies that effect directly.
 ## Key findings
 
 **Phase 2 (ESM2 embeddings):** adding protein language model context raises
-honest gene-disjoint AUROC from **0.768 to 0.896** (combined LightGBM), with
+honest gene-disjoint AUROC from **0.768 to 0.896** (phase-1 features on the same 66,133-variant subset; 0.757 on the full 67,382 — combined LightGBM), with
 chromosome hold-out at 0.893 — while the random-split number inflates to
 0.946. The gap between those numbers is the leakage this project measures.
 
@@ -134,9 +134,10 @@ python src/build_dataset.py            # downloads ClinVar, builds dataset
 python src/train_evaluate.py           # phase 1 models + figures
 python src/esm_features.py             # UniProt mapping + ESM2 embeddings
 python src/train_phase2.py             # phase 2 ablation + figures
+python src/export_demo.py              # demo classifier ONNX + calibration
 ```
 
-The processed dataset is included (`data/processed/`, ~1.2 MB); the raw
+The processed datasets are included (`data/processed/`, ~2.6 MB for both CSVs) and are the exact snapshot behind the reported metrics; rerunning the download scripts fetches the latest ClinVar/UniProt releases, so numbers may drift. The raw
 460 MB ClinVar file is downloaded by the script and not tracked in git.
 
 ## Repository structure
@@ -147,6 +148,8 @@ src/features.py         amino-acid change features
 src/train_evaluate.py   phase 1 models, random vs gene-disjoint CV, figures
 src/esm_features.py     UniProt WT validation + ESM2-8M ONNX embeddings
 src/train_phase2.py     phase 2 ablation (phase1 / ESM / combined), figures
+src/export_demo.py      exports demo classifier ONNX + calibration
+demo/                   calibration.json (+ classifier.onnx, generated)
 data/                   processed datasets + reports (see data/README.md)
 results/                metrics (phase 1 + 2), ROC/PR, calibration, importance
 ```
