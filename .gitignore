@@ -6,3 +6,4 @@ models/
 __pycache__/
 *.pyc
 .venv/
+results/oof_phase2.npz
