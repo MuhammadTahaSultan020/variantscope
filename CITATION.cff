@@ -1,19 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using the metadata below."
-title: "VariantScope: Leakage-Aware Prediction of Missense Variant Pathogenicity"
-abstract: "Leakage-aware prediction of missense variant pathogenicity from ClinVar, with gene-disjoint evaluation and ESM2 protein language model embeddings."
-authors:
+message: "If you use this work, please cite it as below."
+title: "VariantScope — Leakage-Aware Prediction of Missense Variant Pathogenicity"
+author:
   - family-names: "Sultan"
     given-names: "Muhammad Taha"
-    affiliation: "Quaid-i-Azam University, Islamabad"
     orcid: "https://orcid.org/0009-0004-8849-6334"
+    affiliation: "Quaid-i-Azam University, Islamabad"
+version: "1.0.0"
+date-released: "2026-12-26"
 repository-code: "https://github.com/MuhammadTahaSultan020/variantscope"
-url: "https://muhammadtahasultan020.github.io/"
+url: "https://muhammadtahasultan020.github.io/variantscope.html"
 license: MIT
-keywords:
-  - bioinformatics
-  - clinvar
-  - esm2
-  - genomics
-  - machine learning
-  - variant pathogenicity

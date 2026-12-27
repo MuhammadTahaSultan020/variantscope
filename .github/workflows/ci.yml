@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - name: Unit tests (features, cache invalidation, pins)
+        run: python -m pytest tests/ -q
+      - name: Committed data matches README counts
+        run: |
+          python3 - <<'EOF'
+          import json, pandas as pd
+          df = pd.read_csv("data/processed/clinvar_missense_labeled.csv.gz")
+          assert len(df) == 67382, len(df)
+          assert int(df.label.sum()) == 25726
+          assert df.gene.nunique() == 7510
+          mapped = pd.read_csv("data/processed/variants_mapped.csv.gz")
+          assert len(mapped) == 66133, len(mapped)
+          card = json.load(open("data/processed/data_card.json"))
+          assert card["variants"] == 67382 and len(card["source_sha256"]) == 64
+          metrics = json.load(open("results/metrics_phase2.json"))
+          print("data counts verified")
+          EOF

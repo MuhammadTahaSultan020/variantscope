@@ -32,6 +32,7 @@ Outputs:
 from __future__ import annotations
 
 import collections
+import hashlib
 import json
 import re
 import time
@@ -59,15 +60,63 @@ UNIPROT_FASTA = (
     "%28reviewed%3Atrue%29%20AND%20%28organism_id%3A9606%29"
     "&format=fasta&includeIsoform=true"
 )
-HF_BASE = "https://huggingface.co/Xenova/esm2_t6_8M_UR50D/resolve/main"
+# Pinned model revision (Xenova ONNX export of facebook/esm2_t6_8M_UR50D).
+# "main" is never used: a silent upstream update must not change embeddings.
+HF_REVISION = "361983e"
+HF_BASE = f"https://huggingface.co/Xenova/esm2_t6_8M_UR50D/resolve/{HF_REVISION}"
+# SHA-256 of the pinned files, verified on download (filled from the
+# pinned revision; see PROVENANCE.md).
+MODEL_SHA256 = "39af2299897a0a320bcb7cc8e805eb40e900bbd6c83b3b73f5745fdd3994033d"
+VOCAB_SHA256 = "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03"
+# UniProt snapshot behind the committed results: reviewed human proteome,
+# release 2026_04 (released 04-November-2026), downloaded 2026-12-25
+# (20,429 canonical entries, 42,560 sequences with isoforms; see
+# data/processed/esm_mapping_report.json). Verified 2026-12-26: a fresh
+# 2026_04 download reproduces those exact counts and every committed
+# WT residue validates (0 mismatches / 66,133). Fresh downloads record
+# the X-UniProt-Release header in the mapping report.
+UNIPROT_RELEASE = "2026_04"
+UNIPROT_SNAPSHOT_DATE = "2026-12-25"
 
 
-def download(url: str, dest: Path) -> Path:
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def download(url: str, dest: Path, expected_sha256: str | None = None) -> Path:
+    """Download if absent; verify SHA-256 when an expected hash is given.
+
+    A cached file whose hash does not match is re-downloaded once and
+    then rejected loudly, never silently used.
+    """
     if dest.exists() and dest.stat().st_size > 0:
-        return dest
+        if expected_sha256 and sha256_file(dest) != expected_sha256:
+            print(f"cached {dest} hash mismatch, re-downloading")
+            dest.unlink()
+        else:
+            return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
     print(f"downloading {url} -> {dest}")
-    urllib.request.urlretrieve(url, dest)
+    headers = {}
+    with urllib.request.urlopen(url) as resp:  # noqa: S310 (pinned URLs)
+        headers = dict(resp.headers.items())
+        with open(dest, "wb") as fh:
+            while chunk := resp.read(1 << 20):
+                fh.write(chunk)
+    # Record server provenance (e.g. X-UniProt-Release) next to the file.
+    meta = {k: v for k, v in headers.items()
+            if k.lower().startswith(("x-uniprot", "last-modified", "etag"))}
+    if meta:
+        dest.with_suffix(dest.suffix + ".headers.json").write_text(
+            json.dumps(meta, indent=2))
+    if expected_sha256 and sha256_file(dest) != expected_sha256:
+        raise RuntimeError(
+            f"SHA-256 mismatch for {dest}: got {sha256_file(dest)}, "
+            f"expected {expected_sha256} (pinned revision {HF_REVISION})")
     return dest
 
 
@@ -108,11 +157,23 @@ def load_sequences() -> tuple[dict[str, str], dict[str, list[str]], dict]:
             buf.append(line)
     flush()
 
+    release = None
+    for f in (tsv, fasta):
+        sidecar = f.with_suffix(f.suffix + ".headers.json")
+        if sidecar.exists():
+            for k, v in json.loads(sidecar.read_text()).items():
+                if k.lower() == "x-uniprot-release":
+                    release = v
     provenance = {
         "source": "UniProt reviewed human proteome (canonical + isoforms)",
         "downloaded": time.strftime("%Y-%m-%d"),
+        "uniprot_release": release,
         "canonical_entries": int(len(uni)),
         "total_sequences": len(sequences),
+        "tsv_sha256": sha256_file(tsv),
+        "fasta_sha256": sha256_file(fasta),
+        "esm2_model": "Xenova/esm2_t6_8M_UR50D (ONNX int8 quantized)",
+        "esm2_revision": HF_REVISION,
     }
     return sequences, gene_to_acc, primary, provenance
 
@@ -155,10 +216,11 @@ def map_variants(df: pd.DataFrame, sequences, gene_to_acc, primary):
 def ensure_model() -> Path:
     """Download quantized ONNX + vocab; expose hidden states as an output."""
     download(f"{HF_BASE}/onnx/model_quantized.onnx",
-             MODELS / "model_quantized.onnx")
-    download(f"{HF_BASE}/vocab.txt", MODELS / "vocab.txt")
+             MODELS / "model_quantized.onnx", MODEL_SHA256)
+    download(f"{HF_BASE}/vocab.txt", MODELS / "vocab.txt", VOCAB_SHA256)
     hidden = MODELS / "model_quantized_hidden.onnx"
-    if not hidden.exists():
+    source = MODELS / "model_quantized.onnx"
+    if not hidden.exists() or hidden.stat().st_mtime < source.stat().st_mtime:
         import onnx
         from onnx import TensorProto, helper
         model = onnx.load(str(MODELS / "model_quantized.onnx"))
@@ -216,18 +278,47 @@ def embed_tasks(tasks: list[tuple[str, int]], sequences, session, tok):
     return hidden_pos, mean_hidden, logits_pos
 
 
+def chunk_fingerprint(chunk, sequences, tag: str) -> str:
+    """Hash everything that determines a chunk's embeddings.
+
+    Covers the model revision, window size, and for every task the
+    accession, position, mutant residue and the actual window sequence
+    fed to the model. Any change (new UniProt release, remapped variant,
+    different model) changes the fingerprint and invalidates the cache
+    instead of silently reusing stale embeddings.
+    """
+    h = hashlib.sha256()
+    h.update(f"{tag}|{HF_REVISION}|window={WINDOW}|".encode())
+    for t in chunk:
+        seq = sequences[t["accession"]]
+        win, idx = window(seq, t["position"])
+        if t["mut_aa"]:
+            win = win[:idx] + t["mut_aa"] + win[idx + 1:]
+        h.update(f"{t['accession']}:{t['position']}:{t['mut_aa']}:{win};"
+                 .encode())
+    return h.hexdigest()
+
+
 def run_chunked(tasks, sequences, session, tok, cache_dir: Path, tag: str):
     cache_dir.mkdir(parents=True, exist_ok=True)
     parts = []
     for start in range(0, len(tasks), CHUNK):
-        cache = cache_dir / f"{tag}_{start:06d}.npz"
+        chunk = tasks[start:start + CHUNK]
+        fingerprint = chunk_fingerprint(chunk, sequences, tag)
+        cache = cache_dir / f"{tag}_{start:06d}_{fingerprint[:16]}.npz"
         if cache.exists():
-            parts.append(np.load(cache))
-            continue
+            cached = np.load(cache)
+            if (str(cached["fingerprint"]) == fingerprint
+                    and cached["hidden_pos"].shape[0] == len(chunk)):
+                parts.append(cached)
+                continue
+            print(f"stale cache {cache.name}: fingerprint mismatch, "
+                  "recomputing")
+            cache.unlink()
         t0 = time.time()
-        hp, mh, lp = embed_tasks(tasks[start:start + CHUNK],
-                                 sequences, session, tok)
-        np.savez_compressed(cache, hidden_pos=hp, mean_hidden=mh, logits=lp)
+        hp, mh, lp = embed_tasks(chunk, sequences, session, tok)
+        np.savez_compressed(cache, hidden_pos=hp, mean_hidden=mh, logits=lp,
+                            fingerprint=np.array(fingerprint))
         parts.append(np.load(cache))
         print(f"{tag} {start + len(tasks[start:start + CHUNK])}/{len(tasks)}"
               f"  ({time.time() - t0:.0f}s)", flush=True)

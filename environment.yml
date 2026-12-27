@@ -12,4 +12,4 @@ dependencies:
       - matplotlib==3.9.2
       - onnxruntime==1.32.0
       - onnx==1.24.0
-      - onnxmltools
+      - onnxmltools==1.17.0
