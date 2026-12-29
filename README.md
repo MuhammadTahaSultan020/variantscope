@@ -44,8 +44,9 @@ embedding is partly a protein fingerprint, so random-split AUROC jumps to
   release last modified **21 December 2026**, pinned by SHA-256
   (`7b4da8d7…fe9b2`, full hash in `data/processed/data_card.json` and
   `PROVENANCE.md`); the build script warns if a rerun downloads a newer release
-- Filters: GRCh38, single-nucleotide missense variants, germline
-  Pathogenic/Likely pathogenic vs Benign/Likely benign, review status
+- Filters: GRCh38, single-nucleotide missense variants, aggregate
+  germline classification Pathogenic/Likely pathogenic vs Benign/Likely
+  benign (ClinicalSignificance field), review status
   **≥ 2 gold stars**, one row per gene + protein change, VUS/conflicting excluded
 - **67,382 variants** (25,726 pathogenic, 41,656 benign) across **7,510 genes**
 
@@ -56,9 +57,22 @@ ClinicalSignificance exactly Pathogenic, Likely pathogenic or
 Pathogenic/Likely pathogenic versus Benign, Likely benign or
 Benign/Likely benign, which excludes variants of uncertain significance
 and conflicting classifications; review status at least 2 gold stars;
-one row per gene plus protein change. The code does not filter on a
-separate germline origin column. Germline interpretation comes from
-the ClinicalSignificance classification field itself.
+one row per gene plus protein change. ClinicalSignificance in
+variant_summary is ClinVar's aggregate germline classification, with
+somatic clinical impact and oncogenicity in separate columns, but the
+code does not filter on the separate OriginSimple field, so germline
+origin was not independently filtered. Origin audit of the frozen
+snapshot (experiments/scripts/a8_origin_sensitivity.py): of 66,133
+WT-validated variants, 65,445 (98.96%) are OriginSimple germline, 656
+(0.99%) germline/somatic, 12 (0.02%) somatic and 20 (0.03%) unknown;
+the mixed, somatic and unknown rows are 86 to 100% pathogenic.
+Re-scoring the repeated gene-disjoint out-of-fold predictions on the
+germline-only subset gives AUROC 0.8958 and AUPRC 0.8479, versus
+0.8956 and 0.8497 on the full set, so the headline does not depend on
+mixed-origin rows. That sensitivity analysis re-scores existing
+predictions and does not remove mixed-origin rows from training; a
+manuscript dataset should either apply an explicit OriginSimple filter
+or describe the set as above.
 
 ## Features (phase 1)
 
