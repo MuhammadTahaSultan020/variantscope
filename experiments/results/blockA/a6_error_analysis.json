@@ -1,0 +1,149 @@
+{
+  "method": "A6: Error analysis on gene-disjoint OOF (A1 repeat 1). Subgroups:\nprot_len quartile (variant-level), review_stars 2 vs >=3, per-gene variant\ncount bins, per-gene label-balance bins (descriptive only: stratifier uses\nfull-data gene label fraction, so it is not a prospective variable), cancer\ngenes (19-gene list from train_phase2.py) vs non-cancer, match_type, WT AA\ngroups, mutant AA groups, WT->mut physicochemical class change.\n>=3-star sensitivity: (a) eval-only on >=3-star subset of the OOF;\n(b) train+eval within >=3-star subset, gene-disjoint 5-fold combined\nLightGBM (smaller training set, so not directly comparable to (a)).",
+  "overall_repeat1": {
+    "n": 66133,
+    "prevalence": 0.3861612205706682,
+    "auroc": 0.8949255003141605,
+    "auprc": 0.8486142626856161,
+    "sens_at_90spec": 0.6737802490406453,
+    "sens_at_95spec": 0.5358681180985199,
+    "mcc_at_0.5": 0.6035675991748948,
+    "brier": 0.1283455483192998,
+    "accuracy_at_0.5": 0.8147823325722408
+  },
+  "stars_ge3_sensitivity": {
+    "n_variants_ge3": 5085,
+    "n_genes_ge3": 139,
+    "prevalence_ge3": 0.6908554572271386,
+    "eval_only_from_full_oof": {
+      "n": 5085,
+      "prevalence": 0.6908554572271386,
+      "auroc": 0.8738063238759127,
+      "auprc": 0.9343481350136102,
+      "sens_at_90spec": 0.6080273270708796,
+      "sens_at_95spec": 0.4713919726729291,
+      "mcc_at_0.5": 0.48676099726076094,
+      "brier": 0.18861851534873944,
+      "accuracy_at_0.5": 0.719960668633235
+    },
+    "train_and_eval_within_subset_gene_disjoint": {
+      "n": 5085,
+      "prevalence": 0.6908554572271386,
+      "auroc": 0.8420000702588496,
+      "auprc": 0.9130973444724839,
+      "sens_at_90spec": 0.5177910617705664,
+      "sens_at_95spec": 0.3626530031312269,
+      "mcc_at_0.5": 0.5197097892285695,
+      "brier": 0.16442341362183038,
+      "accuracy_at_0.5": 0.7992133726647
+    },
+    "note": "train+eval uses only >=3-star variants for training (much smaller), so lower performance there does not imply >=3-star labels are harder per se"
+  },
+  "worst_genes_brier_ge25": [
+    {
+      "gene": "SOD1",
+      "n": 55.0,
+      "prevalence": 1.0,
+      "brier": 0.7890380035009078,
+      "mean_pred": 0.1147176866407194
+    },
+    {
+      "gene": "RAF1",
+      "n": 46.0,
+      "prevalence": 0.7391304347826086,
+      "brier": 0.5556017334897488,
+      "mean_pred": 0.21066338864987036
+    },
+    {
+      "gene": "MPZ",
+      "n": 53.0,
+      "prevalence": 1.0,
+      "brier": 0.532977592238067,
+      "mean_pred": 0.3314837903662167
+    },
+    {
+      "gene": "NPHS1",
+      "n": 45.0,
+      "prevalence": 0.7555555555555555,
+      "brier": 0.5019922226314921,
+      "mean_pred": 0.1761463961740902
+    },
+    {
+      "gene": "CDKN2A",
+      "n": 34.0,
+      "prevalence": 0.9117647058823529,
+      "brier": 0.4981612485991448,
+      "mean_pred": 0.29906683631126496
+    },
+    {
+      "gene": "SGCA",
+      "n": 38.0,
+      "prevalence": 0.9736842105263158,
+      "brier": 0.46803314446079414,
+      "mean_pred": 0.33569929186954256
+    },
+    {
+      "gene": "TTR",
+      "n": 75.0,
+      "prevalence": 0.9733333333333334,
+      "brier": 0.4589646412747221,
+      "mean_pred": 0.35098460892369443
+    },
+    {
+      "gene": "FKRP",
+      "n": 29.0,
+      "prevalence": 0.9310344827586207,
+      "brier": 0.42786099216406215,
+      "mean_pred": 0.3545771244061435
+    },
+    {
+      "gene": "TNNI3",
+      "n": 25.0,
+      "prevalence": 0.96,
+      "brier": 0.40316968269280296,
+      "mean_pred": 0.35603001362201403
+    },
+    {
+      "gene": "STAT3",
+      "n": 31.0,
+      "prevalence": 0.8387096774193549,
+      "brier": 0.402668636584902,
+      "mean_pred": 0.30973719410742384
+    },
+    {
+      "gene": "PROC",
+      "n": 32.0,
+      "prevalence": 1.0,
+      "brier": 0.4001922882870432,
+      "mean_pred": 0.43776506120509096
+    },
+    {
+      "gene": "VHL",
+      "n": 112.0,
+      "prevalence": 0.9285714285714286,
+      "brier": 0.39603421447678316,
+      "mean_pred": 0.42286228420967537
+    },
+    {
+      "gene": "MYH7",
+      "n": 201.0,
+      "prevalence": 0.9402985074626866,
+      "brier": 0.37981635459625557,
+      "mean_pred": 0.41830109066412746
+    },
+    {
+      "gene": "F8",
+      "n": 136.0,
+      "prevalence": 0.8455882352941176,
+      "brier": 0.3787286832350693,
+      "mean_pred": 0.34594710966228087
+    },
+    {
+      "gene": "PTPN11",
+      "n": 103.0,
+      "prevalence": 0.9223300970873787,
+      "brier": 0.3751933745354423,
+      "mean_pred": 0.43619724338614313
+    }
+  ]
+}

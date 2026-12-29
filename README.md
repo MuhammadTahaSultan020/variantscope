@@ -1,15 +1,15 @@
-# VariantScope — Leakage-Aware Prediction of Missense Variant Pathogenicity
+# VariantScope: Leakage-Aware Prediction of Missense Variant Pathogenicity
 
 **Muhammad Taha Sultan** · BS Bioinformatics, Quaid-i-Azam University, Islamabad
 [Website](https://muhammadtahasultan020.github.io/) · [GitHub](https://github.com/MuhammadTahaSultan020) · [ORCID](https://orcid.org/0009-0004-8849-6334)
 
 [![CI](https://github.com/MuhammadTahaSultan020/variantscope/actions/workflows/ci.yml/badge.svg)](https://github.com/MuhammadTahaSultan020/variantscope/actions/workflows/ci.yml)
 
-**Live demo:** https://muhammadtahasultan020.github.io/variantscope.html — ESM2 + LightGBM inference running entirely in your browser (ONNX Runtime Web); no variant data leaves the page.
+**Live demo:** https://muhammadtahasultan020.github.io/variantscope.html, ESM2 + LightGBM inference running entirely in your browser (ONNX Runtime Web); no variant data leaves the page.
 
 
-VariantScope predicts whether a missense variant is pathogenic or benign, and —
-just as importantly — measures how much of that prediction is real signal
+VariantScope predicts whether a missense variant is pathogenic or benign, and,
+just as importantly, measures how much of that prediction is real signal
 versus **gene-identity leakage**. Most published evaluations split variants
 randomly, so the same gene appears in both training and test data. Because
 ClinVar is ascertained gene by gene, simply knowing which gene a variant sits
@@ -21,22 +21,22 @@ in is highly predictive. This project quantifies that effect directly.
 ## Key findings
 
 **Phase 2 (ESM2 embeddings):** adding protein language model context raises
-honest gene-disjoint AUROC from **0.768 to 0.896** (phase-1 features on the same 66,133-variant subset; 0.757 on the full 67,382 — combined LightGBM), with
-chromosome hold-out at 0.893 — while the random-split number inflates to
+honest gene-disjoint AUROC from **0.768 to 0.896** (phase-1 features on the same 66,133-variant subset; 0.757 on the full 67,382, combined LightGBM), with
+chromosome hold-out at 0.893, while the random-split number inflates to
 0.946. The gap between those numbers is the leakage this project measures.
 
 **Phase 1 (leakage null):**
 
-A null model that knows **nothing about the variant** — only the pathogenic
-fraction of its gene in the training data — reaches **AUROC 0.916** under a
+A null model that knows **nothing about the variant**, only the pathogenic
+fraction of its gene in the training data, reaches **AUROC 0.916** under a
 random split, better than every real model below. Under gene-disjoint
 evaluation (test genes never seen in training) it collapses to **0.487**,
-i.e. chance. The 0.43 AUROC gap is pure leakage. The real models, which use
-only amino-acid change properties, barely move between the two evaluations —
+that is, chance. The 0.43 AUROC gap is pure leakage. The real models, which use
+only amino-acid change properties, barely move between the two evaluations,
 their performance is honest, if modest. Phase 2 shows the same leakage
 pattern returns through sequence embeddings themselves: a mean window
 embedding is partly a protein fingerprint, so random-split AUROC jumps to
-0.945–0.946, while gene-disjoint evaluation gives the defensible 0.891–0.896.
+0.945 to 0.946, while gene-disjoint evaluation gives the defensible 0.891 to 0.896.
 
 ## Dataset
 
@@ -48,6 +48,17 @@ embedding is partly a protein fingerprint, so random-split AUROC jumps to
   Pathogenic/Likely pathogenic vs Benign/Likely benign, review status
   **≥ 2 gold stars**, one row per gene + protein change, VUS/conflicting excluded
 - **67,382 variants** (25,726 pathogenic, 41,656 benign) across **7,510 genes**
+
+Exact criteria as implemented in `src/build_dataset.py`: Assembly
+GRCh38; Type single nucleotide variant; missense protein change parsed
+from the HGVS name with wild-type and mutant amino acids different;
+ClinicalSignificance exactly Pathogenic, Likely pathogenic or
+Pathogenic/Likely pathogenic versus Benign, Likely benign or
+Benign/Likely benign, which excludes variants of uncertain significance
+and conflicting classifications; review status at least 2 gold stars;
+one row per gene plus protein change. The code does not filter on a
+separate germline origin column. Germline interpretation comes from
+the ClinicalSignificance classification field itself.
 
 ## Features (phase 1)
 
@@ -71,7 +82,7 @@ modelling and reported in `data/processed/esm_mapping_report.json`, never
 forced. Phase-2 ablation uses the same 66,133 rows for every feature set.
 
 ESM2-8M (`esm2_t6_8M_UR50D`, 320-d embeddings; Xenova ONNX export pinned to
-revision `361983e` with SHA-256 verification, never `main` — see
+revision `361983e` with SHA-256 verification, never `main`, see
 `PROVENANCE.md`) was run via ONNX Runtime
 (int8-quantized export; measured 34 vs 17 sequences/s vs FP32 on CPU,
 hidden-state correlation 0.997). From a ±100 aa window per variant:
@@ -117,7 +128,7 @@ identical across feature sets (500 trees, per-tree feature subsampling 0.25).
 | **C. Combined + LightGBM** | **0.9463** | **0.8960** | **0.8926** | **0.8496** | **0.6061** |
 | C. Combined + MLP | 0.9148 | 0.8613 | 0.8624 | 0.8078 | 0.5513 |
 
-The ESM2-8M zero-shot WT log-odds alone gives AUROC 0.6443 — the smallest
+The ESM2-8M zero-shot WT log-odds alone gives AUROC 0.6443, the smallest
 ESM2 model is a weak zero-shot scorer; the supervised embedding features
 carry the signal. On the cancer-gene subset (19 genes, 2,418 variants),
 combined LightGBM gene-disjoint AUROC is **0.9074** (AUPRC 0.9475).
@@ -145,7 +156,7 @@ python src/train_phase2.py             # phase 2 ablation + figures
 python src/export_demo.py              # demo classifier ONNX + calibration
 ```
 
-The processed datasets are included (`data/processed/`, ~2.6 MB for both CSVs) and are the exact snapshot behind the reported metrics; rerunning the download scripts fetches the latest ClinVar/UniProt releases, so numbers may drift — the scripts warn when downloads differ from the pinned snapshot in `PROVENANCE.md`. The raw
+The processed datasets are included (`data/processed/`, ~2.6 MB for both CSVs) and are the exact snapshot behind the reported metrics; rerunning the download scripts fetches the latest ClinVar/UniProt releases, so numbers may drift, the scripts warn when downloads differ from the pinned snapshot in `PROVENANCE.md`. The raw
 460 MB ClinVar file is downloaded by the script and not tracked in git.
 Embedding chunks are cache-fingerprinted (model revision + exact window
 sequences), so a changed UniProt release or remapping invalidates stale
@@ -168,23 +179,35 @@ tests/                  unit tests (features, cache invalidation, pins)
 PROVENANCE.md           pinned ClinVar/UniProt/model revisions + checksums
 data/                   processed datasets + reports (see data/README.md)
 results/                metrics (phase 1 + 2), ROC/PR, calibration, importance
+experiments/            paper evaluation scripts, aggregate metrics, splits, figures
 ```
+
+Paper experiments (repeated gene-disjoint CV, baselines, harder
+splits, calibration, temporal proxy, ProteinGym DMS, external
+reference aggregates, ESM2 scaling) are in
+[`experiments/`](experiments/README.md), with a result-to-script map,
+rerun steps, download sources and licences. Licence-restricted raw
+score files and large embeddings or models are not redistributed;
+aggregate metrics and split assignments are included.
 
 ## Limitations
 
-- ESM2-8M is the smallest ESM2 model; larger models (35M–650M) and
+- ESM2-8M is the smallest ESM2 model; larger models (35M to 650M) and
   masked-marginal scoring would likely improve both zero-shot and embedding
   features. Embeddings use the int8-quantized ONNX export (validated
   against FP32, hidden-state correlation 0.997).
 - ClinVar labels carry ascertainment bias and occasional errors; the ≥2★
   filter reduces but does not remove this.
-- 1.85% of variants could not be WT-validated against UniProt canonical/
-  isoform sequences (transcript numbering differences) and are excluded
-  from phase 2; unmatched variants are disproportionately benign
-  (15.1% pathogenic vs 38.6% matched), so phase-2 metrics describe the
-  matched population.
+- 1,249 of 67,382 variants (1.85%) could not be WT-validated against
+  UniProt canonical or isoform sequences (mostly transcript numbering
+  differences) and are excluded from phase 2, leaving 66,133 modelled
+  variants. The excluded variants showed a different class
+  distribution: 15.1% pathogenic among excluded variants versus 38.6%
+  pathogenic among matched variants. Phase-2 estimates therefore apply
+  to the sequence-matched population and may not generalise equally to
+  unmatched variants.
 - Not comparable head-to-head with AlphaMissense/REVEL headline numbers,
-  which use different test sets and evaluation designs — that difference is
+  which use different test sets and evaluation designs, that difference is
   part of the point of this project.
 
 ## References
@@ -207,4 +230,4 @@ results/                metrics (phase 1 + 2), ROC/PR, calibration, importance
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

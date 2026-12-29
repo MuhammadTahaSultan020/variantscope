@@ -1,0 +1,22 @@
+{
+  "size": "8m",
+  "n_variants": 100,
+  "batch": 64,
+  "load_seconds": 1.02,
+  "wt_seconds": 11.2,
+  "mut_seconds": 8.21,
+  "seq_per_sec": 10.3,
+  "sec_per_variant_wt_plus_mut_batched": 0.194,
+  "single_seq_latency_median_s": 0.13,
+  "single_seq_latency_mean_s": 0.15,
+  "peak_rss_mb": 1273.2,
+  "hidden_shape": [
+    100,
+    320
+  ],
+  "hidden_finite": true,
+  "delta_norm_mean": 3.795,
+  "timestamp": "2026-12-27T12:03:07+0000",
+  "threads": 4,
+  "cpus": 4
+}

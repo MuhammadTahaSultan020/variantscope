@@ -1,0 +1,187 @@
+{
+  "method": "Identical folds within each split type. Gene-disjoint = A1 repeat-1 folds. Random = StratifiedKFold seed 42. Zero-shot score -wt_log_odds; sigmoid(LLR) used only for Brier/MCC. Combined LightGBM gene-disjoint = A1 repeat-1 OOF (same folds).",
+  "table": [
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.7665586966317102,
+      "auprc": 0.6706692364021478,
+      "sens_at_90spec": 0.4005795285456966,
+      "sens_at_95spec": 0.2537395254131099,
+      "mcc_at_0.5": 0.38870193981478623,
+      "brier": 0.19567297749966278,
+      "accuracy_at_0.5": 0.6996355828406393,
+      "model": "aa_lgbm",
+      "split": "gene_disjoint"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.7745620491631495,
+      "auprc": 0.6829313301112641,
+      "sens_at_90spec": 0.41428459550473806,
+      "sens_at_95spec": 0.2656433550003916,
+      "mcc_at_0.5": 0.3972059930915331,
+      "brier": 0.1930601472905873,
+      "accuracy_at_0.5": 0.7027353968517986,
+      "model": "aa_lgbm",
+      "split": "random"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.8949255003141605,
+      "auprc": 0.8486142626856161,
+      "sens_at_90spec": 0.6737802490406453,
+      "sens_at_95spec": 0.5358681180985199,
+      "mcc_at_0.5": 0.6035675991748948,
+      "brier": 0.1283455483192998,
+      "accuracy_at_0.5": 0.8147823325722408,
+      "model": "combined_lgbm",
+      "split": "gene_disjoint"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.9463371706813457,
+      "auprc": 0.9225846337199936,
+      "sens_at_90spec": 0.83980734591589,
+      "sens_at_95spec": 0.7376067037356097,
+      "mcc_at_0.5": 0.738474345851876,
+      "brier": 0.09045150694610166,
+      "accuracy_at_0.5": 0.8743138826304568,
+      "model": "combined_lgbm",
+      "split": "random"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.871423111601026,
+      "auprc": 0.8119081546918394,
+      "sens_at_90spec": 0.6094447490014879,
+      "sens_at_95spec": 0.4676560419766622,
+      "mcc_at_0.5": 0.5645591490763274,
+      "brier": 0.14399261033716515,
+      "accuracy_at_0.5": 0.7907701147687236,
+      "model": "combined_logreg",
+      "split": "gene_disjoint"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.8958065017495501,
+      "auprc": 0.8455301124983993,
+      "sens_at_90spec": 0.6706868196413188,
+      "sens_at_95spec": 0.5269794032422273,
+      "mcc_at_0.5": 0.614015444838891,
+      "brier": 0.1310775408839064,
+      "accuracy_at_0.5": 0.8113347345500733,
+      "model": "combined_logreg",
+      "split": "random"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.8901488592174566,
+      "auprc": 0.8421453938293051,
+      "sens_at_90spec": 0.6583522593781815,
+      "sens_at_95spec": 0.5225154671469966,
+      "mcc_at_0.5": 0.5910302826687402,
+      "brier": 0.13129219665630748,
+      "accuracy_at_0.5": 0.8090665779565421,
+      "model": "esm_lgbm",
+      "split": "gene_disjoint"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.9441200350595835,
+      "auprc": 0.9193927094114487,
+      "sens_at_90spec": 0.8322108230871642,
+      "sens_at_95spec": 0.730754170256089,
+      "mcc_at_0.5": 0.7315960306884788,
+      "brier": 0.0926704893745464,
+      "accuracy_at_0.5": 0.8709872529599444,
+      "model": "esm_lgbm",
+      "split": "random"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.6443295540469165,
+      "auprc": 0.6110470506457217,
+      "sens_at_90spec": 0.33941577257420313,
+      "sens_at_95spec": 0.27269167515075576,
+      "mcc_at_0.5": 0.02403777775577226,
+      "brier": 0.571235365234072,
+      "accuracy_at_0.5": 0.3879455037575794,
+      "model": "esm_zeroshot",
+      "split": "gene_disjoint"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.6443295540469165,
+      "auprc": 0.6110470506457217,
+      "sens_at_90spec": 0.33941577257420313,
+      "sens_at_95spec": 0.27269167515075576,
+      "mcc_at_0.5": 0.02403777775577226,
+      "brier": 0.571235365234072,
+      "accuracy_at_0.5": 0.3879455037575794,
+      "model": "esm_zeroshot",
+      "split": "random"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.49576853953638234,
+      "auprc": 0.3837216211181107,
+      "sens_at_90spec": 0.0,
+      "sens_at_95spec": 0.0,
+      "mcc_at_0.5": 0.0,
+      "brier": 0.23704904019889017,
+      "accuracy_at_0.5": 0.6138387794293318,
+      "model": "gene_null",
+      "split": "gene_disjoint"
+    },
+    {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.9146450918420588,
+      "auprc": 0.8508065003171127,
+      "sens_at_90spec": 0.788432923486569,
+      "sens_at_95spec": 0.6369331975879082,
+      "mcc_at_0.5": 0.6994812766380326,
+      "brier": 0.10958602062227217,
+      "accuracy_at_0.5": 0.8568037137283958,
+      "model": "gene_null",
+      "split": "random"
+    }
+  ],
+  "leakage_gaps": {
+    "aa_lgbm": {
+      "auroc_random_minus_gene_disjoint": 0.008003352531439356,
+      "auprc_random_minus_gene_disjoint": 0.01226209370911624
+    },
+    "combined_lgbm": {
+      "auroc_random_minus_gene_disjoint": 0.05141167036718519,
+      "auprc_random_minus_gene_disjoint": 0.07397037103437742
+    },
+    "combined_logreg": {
+      "auroc_random_minus_gene_disjoint": 0.024383390148524087,
+      "auprc_random_minus_gene_disjoint": 0.033621957806559855
+    },
+    "esm_lgbm": {
+      "auroc_random_minus_gene_disjoint": 0.05397117584212696,
+      "auprc_random_minus_gene_disjoint": 0.0772473155821436
+    },
+    "esm_zeroshot": {
+      "auroc_random_minus_gene_disjoint": 0.0,
+      "auprc_random_minus_gene_disjoint": 0.0
+    },
+    "gene_null": {
+      "auroc_random_minus_gene_disjoint": 0.41887655230567644,
+      "auprc_random_minus_gene_disjoint": 0.467084879199002
+    }
+  }
+}

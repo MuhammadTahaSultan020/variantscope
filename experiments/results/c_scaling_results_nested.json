@@ -1,0 +1,363 @@
+{
+  "dataset": "nested",
+  "n": 2000,
+  "n_genes": 1268,
+  "prevalence": 0.3865,
+  "seed": 42,
+  "splits": "StratifiedGroupKFold(5, shuffle, seed 42) on gene, identical for all sizes",
+  "head": "LightGBM n_estimators=500 lr=0.05 num_leaves=63 subsample=0.9 colsample_bytree=0.25 class_weight=balanced seed=42",
+  "sizes": {
+    "8m": {
+      "hidden_dim": 320,
+      "esm_feature_dim": 641,
+      "zero_shot_wt_log_odds": {
+        "auroc": 0.6593,
+        "auprc": 0.6185
+      },
+      "embeddings_only": {
+        "auroc": 0.8494,
+        "auprc": 0.7831,
+        "mcc_at_0.5": 0.5104,
+        "per_fold": [
+          {
+            "fold": 0,
+            "n_test": 419,
+            "auroc": 0.8473,
+            "auprc": 0.7954
+          },
+          {
+            "fold": 1,
+            "n_test": 421,
+            "auroc": 0.8599,
+            "auprc": 0.8176
+          },
+          {
+            "fold": 2,
+            "n_test": 395,
+            "auroc": 0.8177,
+            "auprc": 0.7024
+          },
+          {
+            "fold": 3,
+            "n_test": 372,
+            "auroc": 0.8693,
+            "auprc": 0.8289
+          },
+          {
+            "fold": 4,
+            "n_test": 393,
+            "auroc": 0.8606,
+            "auprc": 0.7859
+          }
+        ],
+        "auroc_fold_mean": 0.851,
+        "auroc_fold_sd": 0.0202,
+        "train_seconds_5fold": 111.6
+      },
+      "combined": {
+        "auroc": 0.8557,
+        "auprc": 0.793,
+        "mcc_at_0.5": 0.5238,
+        "per_fold": [
+          {
+            "fold": 0,
+            "n_test": 419,
+            "auroc": 0.8435,
+            "auprc": 0.7945
+          },
+          {
+            "fold": 1,
+            "n_test": 421,
+            "auroc": 0.8735,
+            "auprc": 0.842
+          },
+          {
+            "fold": 2,
+            "n_test": 395,
+            "auroc": 0.833,
+            "auprc": 0.715
+          },
+          {
+            "fold": 3,
+            "n_test": 372,
+            "auroc": 0.8768,
+            "auprc": 0.8445
+          },
+          {
+            "fold": 4,
+            "n_test": 393,
+            "auroc": 0.8587,
+            "auprc": 0.7869
+          }
+        ],
+        "auroc_fold_mean": 0.8571,
+        "auroc_fold_sd": 0.0189,
+        "train_seconds_5fold": 120.0
+      }
+    },
+    "35m": {
+      "hidden_dim": 480,
+      "esm_feature_dim": 961,
+      "zero_shot_wt_log_odds": {
+        "auroc": 0.7437,
+        "auprc": 0.7166
+      },
+      "embeddings_only": {
+        "auroc": 0.8868,
+        "auprc": 0.8362,
+        "mcc_at_0.5": 0.5998,
+        "per_fold": [
+          {
+            "fold": 0,
+            "n_test": 419,
+            "auroc": 0.8959,
+            "auprc": 0.8664
+          },
+          {
+            "fold": 1,
+            "n_test": 421,
+            "auroc": 0.8889,
+            "auprc": 0.8633
+          },
+          {
+            "fold": 2,
+            "n_test": 395,
+            "auroc": 0.8597,
+            "auprc": 0.7643
+          },
+          {
+            "fold": 3,
+            "n_test": 372,
+            "auroc": 0.9038,
+            "auprc": 0.8676
+          },
+          {
+            "fold": 4,
+            "n_test": 393,
+            "auroc": 0.8896,
+            "auprc": 0.8232
+          }
+        ],
+        "auroc_fold_mean": 0.8876,
+        "auroc_fold_sd": 0.0167,
+        "train_seconds_5fold": 157.7
+      },
+      "combined": {
+        "auroc": 0.8898,
+        "auprc": 0.8413,
+        "mcc_at_0.5": 0.61,
+        "per_fold": [
+          {
+            "fold": 0,
+            "n_test": 419,
+            "auroc": 0.8911,
+            "auprc": 0.8612
+          },
+          {
+            "fold": 1,
+            "n_test": 421,
+            "auroc": 0.9005,
+            "auprc": 0.8731
+          },
+          {
+            "fold": 2,
+            "n_test": 395,
+            "auroc": 0.8684,
+            "auprc": 0.7825
+          },
+          {
+            "fold": 3,
+            "n_test": 372,
+            "auroc": 0.9075,
+            "auprc": 0.8767
+          },
+          {
+            "fold": 4,
+            "n_test": 393,
+            "auroc": 0.8881,
+            "auprc": 0.8199
+          }
+        ],
+        "auroc_fold_mean": 0.8911,
+        "auroc_fold_sd": 0.0148,
+        "train_seconds_5fold": 168.9
+      }
+    },
+    "150m": {
+      "hidden_dim": 640,
+      "esm_feature_dim": 1281,
+      "zero_shot_wt_log_odds": {
+        "auroc": 0.8147,
+        "auprc": 0.7898
+      },
+      "embeddings_only": {
+        "auroc": 0.9168,
+        "auprc": 0.8729,
+        "mcc_at_0.5": 0.6713,
+        "per_fold": [
+          {
+            "fold": 0,
+            "n_test": 419,
+            "auroc": 0.9154,
+            "auprc": 0.8857
+          },
+          {
+            "fold": 1,
+            "n_test": 421,
+            "auroc": 0.9194,
+            "auprc": 0.9023
+          },
+          {
+            "fold": 2,
+            "n_test": 395,
+            "auroc": 0.9049,
+            "auprc": 0.8169
+          },
+          {
+            "fold": 3,
+            "n_test": 372,
+            "auroc": 0.9378,
+            "auprc": 0.8997
+          },
+          {
+            "fold": 4,
+            "n_test": 393,
+            "auroc": 0.9095,
+            "auprc": 0.8702
+          }
+        ],
+        "auroc_fold_mean": 0.9174,
+        "auroc_fold_sd": 0.0127,
+        "train_seconds_5fold": 213.2
+      },
+      "combined": {
+        "auroc": 0.9175,
+        "auprc": 0.8727,
+        "mcc_at_0.5": 0.6723,
+        "per_fold": [
+          {
+            "fold": 0,
+            "n_test": 419,
+            "auroc": 0.909,
+            "auprc": 0.8773
+          },
+          {
+            "fold": 1,
+            "n_test": 421,
+            "auroc": 0.9247,
+            "auprc": 0.9091
+          },
+          {
+            "fold": 2,
+            "n_test": 395,
+            "auroc": 0.9049,
+            "auprc": 0.8108
+          },
+          {
+            "fold": 3,
+            "n_test": 372,
+            "auroc": 0.9432,
+            "auprc": 0.9075
+          },
+          {
+            "fold": 4,
+            "n_test": 393,
+            "auroc": 0.9101,
+            "auprc": 0.8672
+          }
+        ],
+        "auroc_fold_mean": 0.9184,
+        "auroc_fold_sd": 0.0158,
+        "train_seconds_5fold": 212.3
+      }
+    },
+    "650m": {
+      "hidden_dim": 1280,
+      "esm_feature_dim": 2561,
+      "zero_shot_wt_log_odds": {
+        "auroc": 0.8748,
+        "auprc": 0.8452
+      },
+      "embeddings_only": {
+        "auroc": 0.9262,
+        "auprc": 0.8893,
+        "mcc_at_0.5": 0.7092,
+        "per_fold": [
+          {
+            "fold": 0,
+            "n_test": 419,
+            "auroc": 0.9233,
+            "auprc": 0.8953
+          },
+          {
+            "fold": 1,
+            "n_test": 421,
+            "auroc": 0.9359,
+            "auprc": 0.9214
+          },
+          {
+            "fold": 2,
+            "n_test": 395,
+            "auroc": 0.9017,
+            "auprc": 0.8232
+          },
+          {
+            "fold": 3,
+            "n_test": 372,
+            "auroc": 0.9573,
+            "auprc": 0.9337
+          },
+          {
+            "fold": 4,
+            "n_test": 393,
+            "auroc": 0.9237,
+            "auprc": 0.8901
+          }
+        ],
+        "auroc_fold_mean": 0.9284,
+        "auroc_fold_sd": 0.0203,
+        "train_seconds_5fold": 439.6
+      },
+      "combined": {
+        "auroc": 0.9287,
+        "auprc": 0.8925,
+        "mcc_at_0.5": 0.7005,
+        "per_fold": [
+          {
+            "fold": 0,
+            "n_test": 419,
+            "auroc": 0.922,
+            "auprc": 0.8949
+          },
+          {
+            "fold": 1,
+            "n_test": 421,
+            "auroc": 0.9386,
+            "auprc": 0.9226
+          },
+          {
+            "fold": 2,
+            "n_test": 395,
+            "auroc": 0.9082,
+            "auprc": 0.8298
+          },
+          {
+            "fold": 3,
+            "n_test": 372,
+            "auroc": 0.9594,
+            "auprc": 0.9392
+          },
+          {
+            "fold": 4,
+            "n_test": 393,
+            "auroc": 0.9266,
+            "auprc": 0.8936
+          }
+        ],
+        "auroc_fold_mean": 0.931,
+        "auroc_fold_sd": 0.0193,
+        "train_seconds_5fold": 406.7
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "method": "gene-cluster bootstrap, 1000 resamples of 3052 genes with replacement, seed 42, pooled OOF combined head, n=8000",
+  "auroc_ci95": {
+    "8m": [
+      0.8684,
+      0.8907
+    ],
+    "35m": [
+      0.8859,
+      0.906
+    ],
+    "150m": [
+      0.91,
+      0.9273
+    ],
+    "650m": [
+      0.9293,
+      0.9435
+    ]
+  },
+  "auroc_diff_vs_8m": {
+    "35m": {
+      "mean": 0.0165,
+      "ci95": [
+        0.0118,
+        0.0215
+      ],
+      "frac_le_0": 0.0
+    },
+    "150m": {
+      "mean": 0.0393,
+      "ci95": [
+        0.0329,
+        0.0464
+      ],
+      "frac_le_0": 0.0
+    },
+    "650m": {
+      "mean": 0.0572,
+      "ci95": [
+        0.0493,
+        0.065
+      ],
+      "frac_le_0": 0.0
+    }
+  }
+}

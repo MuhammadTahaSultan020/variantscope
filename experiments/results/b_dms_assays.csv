@@ -1,0 +1,97 @@
+assay_id,uniprot_entry,accession,gene,seq_len,map_type,offset,identity_at_offset,selection_type,coarse_selection_type,raw_dms_directionality,n_raw_rows,n_single_valid,n_wt_mismatch_dropped,n_clinvar_overlap_gene,n_unique_positions
+A4_HUMAN_Seuma_2022,A4_HUMAN,P05067,APP,770,exact_canonical,0.0,1.0,survival assessment assay,Stability,1,14811,796,0,4,42
+ACE2_HUMAN_Chan_2020,ACE2_HUMAN,Q9BYF1,ACE2,805,exact_canonical,0.0,1.0,Flow Cytometry Assay,Binding,1,2223,2223,0,1,117
+ADRB2_HUMAN_Jones_2020,ADRB2_HUMAN,P07550,ADRB2,413,exact_canonical,0.0,1.0,Receptor activity,Activity,1,7800,7800,0,0,412
+AICDA_HUMAN_Gajula_2014_3cycles,AICDA_HUMAN,Q9GZX7,AICDA,198,exact_canonical,0.0,1.0,bulk RNA-sequencing,Activity,1,209,209,0,0,11
+AMFR_HUMAN_Tsuboyama_2023_4G3O,AMFR_HUMAN,Q9UKV5,AMFR,47,inferred_offset_high_identity,451.0,0.9148936170212766,cDNA display proteolysis,Stability,1,2972,820,0,0,47
+B2L11_HUMAN_Dutta_2010_binding-Mcl-1,B2L11_HUMAN,O43521,BCL2L11,198,exact_canonical,0.0,1.0,FACS,Binding,1,170,170,0,0,10
+BRCA1_HUMAN_Findlay_2018,BRCA1_HUMAN,P38398,BRCA1,1863,exact_canonical,0.0,1.0,Growth,OrganismalFitness,1,1837,1837,0,169,326
+BRCA2_HUMAN_Erwood_2022_HEK293T,BRCA2_HUMAN,P51587,BRCA2,3418,exact_canonical,0.0,1.0,Growth,OrganismalFitness,1,265,265,0,6,53
+CALM1_HUMAN_Weile_2017,CALM1_HUMAN,P0DP23,CALM1,149,exact_canonical,0.0,1.0,complementation,OrganismalFitness,1,1813,1813,0,4,148
+CAR11_HUMAN_Meitlis_2020_gof,CAR11_HUMAN,Q9BXL7,CARD11,1154,exact_canonical,0.0,1.0,survival assessment assay,OrganismalFitness,1,2374,2374,0,5,141
+CAR11_HUMAN_Meitlis_2020_lof,CAR11_HUMAN,Q9BXL7,CARD11,1154,exact_canonical,0.0,1.0,survival assessment assay,OrganismalFitness,1,2395,2395,0,5,141
+CASP3_HUMAN_Roychowdhury_2020,CASP3_HUMAN,P42574,CASP3,258,inferred_offset_high_identity,27.0,0.996,,Activity,1,1567,1567,0,0,257
+CASP7_HUMAN_Roychowdhury_2020,CASP7_HUMAN,P55210,CASP7,281,inferred_offset_high_identity,22.0,0.99644128113879,,Activity,1,1680,1680,0,1,280
+CBPA2_HUMAN_Tsuboyama_2023_1O6X,CBPA2_HUMAN,P48052,CPA2,72,substring_of_canonical,22.0,1.0,cDNA display proteolysis,Stability,1,2068,1357,0,1,72
+CBS_HUMAN_Sun_2020,CBS_HUMAN,P35520,CBS,551,exact_canonical,0.0,1.0,Growth,OrganismalFitness,1,7217,7217,0,41,549
+CBX4_HUMAN_Tsuboyama_2023_2K28,CBX4_HUMAN,O00257,CBX4,50,substring_of_canonical,11.0,1.0,cDNA display proteolysis,Stability,1,2282,917,0,0,50
+CCR5_HUMAN_Gill_2023,CCR5_HUMAN,P51681,CCR5,352,exact_canonical,0.0,1.0,FACS,Binding,1,6137,6137,0,0,323
+CD19_HUMAN_Klesmith_2019_FMC_singles,CD19_HUMAN,P15391,CD19,556,exact_canonical,0.0,1.0,FACS,Binding,1,3761,3761,0,1,272
+CP2C9_HUMAN_Amorosi_2021_abundance,CP2C9_HUMAN,P11712,CYP2C9,490,exact_canonical,0.0,1.0,protein abundance,Expression,1,6370,6370,0,2,486
+CP2C9_HUMAN_Amorosi_2021_activity,CP2C9_HUMAN,P11712,CYP2C9,490,exact_canonical,0.0,1.0,"Activity, binding",Binding,1,6142,6142,0,1,477
+DLG4_HUMAN_Faure_2021,DLG4_HUMAN,P78352,DLG4,724,exact_canonical,0.0,1.0,Growth,OrganismalFitness,1,6976,1280,0,0,84
+DNJA1_HUMAN_Tsuboyama_2023_2LO1,DNJA1_HUMAN,P31689,DNAJA1,65,substring_of_canonical,4.0,1.0,cDNA display proteolysis,Stability,1,2264,1216,0,0,65
+EPHB2_HUMAN_Tsuboyama_2023_1F0M,EPHB2_HUMAN,P29323,EPHB2,66,substring_of_canonical,913.0,1.0,cDNA display proteolysis,Stability,1,1960,1239,0,0,66
+ERBB2_HUMAN_Elazar_2016,ERBB2_HUMAN,P04626,ERBB2,1255,exact_canonical,0.0,1.0,TOXCAT-Beta-lactamase (TbL) screen,Expression,-1,326,326,0,2,23
+FKBP3_HUMAN_Tsuboyama_2023_2KFV,FKBP3_HUMAN,Q00688,FKBP3,69,substring_of_canonical,4.0,1.0,cDNA display proteolysis,Stability,1,1237,1237,0,0,69
+GDIA_HUMAN_Silverstein_2021,GDIA_HUMAN,P31150,GDI1,447,exact_canonical,0.0,1.0,Growth,OrganismalFitness,1,1154,1154,0,0,445
+GLPA_HUMAN_Elazar_2016,GLPA_HUMAN,P02724,GYPA,150,inferred_offset_high_identity,0.0,0.9866666666666667,TOXCAT-Beta-lactamase (TbL) screen,Expression,-1,245,245,0,0,15
+GRB2_HUMAN_Faure_2021,GRB2_HUMAN,P62993,GRB2,217,exact_canonical,0.0,1.0,Growth,OrganismalFitness,1,63366,1034,0,0,55
+HECD1_HUMAN_Tsuboyama_2023_3DKM,HECD1_HUMAN,Q9ULT8,HECTD1,72,inferred_offset_high_identity,1264.0,0.9166666666666666,cDNA display proteolysis,Stability,1,5586,1244,0,0,72
+HEM3_HUMAN_Loggerenberg_2023,HEM3_HUMAN,P08397,HMBS,361,exact_canonical,0.0,1.0,Yeast complementation,Activity,1,5689,5689,0,19,342
+HMDH_HUMAN_Jiang_2019,HMDH_HUMAN,P04035,HMGCR,888,exact_canonical,0.0,1.0,Resistance to statin inhibition,OrganismalFitness,1,16853,16853,0,1,887
+HXK4_HUMAN_Gersing_2022_activity,HXK4_HUMAN,P35557,GCK,465,exact_canonical,0.0,1.0,enzymatic activity,OrganismalFitness,1,8570,8570,0,302,464
+HXK4_HUMAN_Gersing_2023_abundance,HXK4_HUMAN,P35557,GCK,465,exact_canonical,0.0,1.0,Growth,Expression,1,8396,8396,0,299,463
+ILF3_HUMAN_Tsuboyama_2023_2L33,ILF3_HUMAN,Q12906,ILF3,71,inferred_offset_high_identity,519.0,0.9859154929577465,cDNA display proteolysis,Stability,1,1329,1329,0,0,71
+KCNE1_HUMAN_Muhammad_2023_expression,KCNE1_HUMAN,P15382,KCNE1,129,inferred_offset_high_identity,0.0,0.9922480620155039,FACS,Expression,1,2339,2339,0,1,127
+KCNE1_HUMAN_Muhammad_2023_function,KCNE1_HUMAN,P15382,KCNE1,129,inferred_offset_high_identity,0.0,0.9922480620155039,Growth,Activity,1,2315,2315,0,1,127
+KCNH2_HUMAN_Kozek_2020,KCNH2_HUMAN,Q12809,KCNH2,1159,exact_canonical,0.0,1.0,Voltage,Activity,1,200,200,0,1,11
+LYAM1_HUMAN_Elazar_2016,LYAM1_HUMAN,P14151,SELL,372,exact_canonical,0.0,1.0,TOXCAT-Beta-lactamase (TbL) screen,Expression,-1,359,359,0,0,23
+MET_HUMAN_Estevam_2023,MET_HUMAN,P08581,MET,287,substring_of_canonical,1058.0,1.0,Growth,Activity,1,5393,5393,0,4,287
+MK01_HUMAN_Brenan_2016,MK01_HUMAN,P28482,MAPK1,360,exact_canonical,0.0,1.0,inhibitor resistance,OrganismalFitness,-1,6809,6809,0,6,359
+MSH2_HUMAN_Jia_2020,MSH2_HUMAN,P43246,MSH2,934,exact_canonical,0.0,1.0,,OrganismalFitness,-1,16749,16749,0,169,934
+MTHR_HUMAN_Weile_2021,MTHR_HUMAN,P42898,MTHFR,656,exact_canonical,0.0,1.0,,OrganismalFitness,1,12464,12464,0,25,656
+NKX31_HUMAN_Tsuboyama_2023_2L9R,NKX31_HUMAN,Q99801,NKX3-1,61,inferred_offset_high_identity,127.0,0.9344262295081968,cDNA display proteolysis,Stability,1,2482,1149,0,0,61
+NPC1_HUMAN_Erwood_2022_HEK293T,NPC1_HUMAN,O15118,NPC1,1278,exact_canonical,0.0,1.0,Flow Cytometry Assay,Activity,1,637,637,0,22,114
+NPC1_HUMAN_Erwood_2022_RPE1,NPC1_HUMAN,O15118,NPC1,1278,exact_canonical,0.0,1.0,Flow Cytometry Assay,Activity,1,63,63,0,0,12
+NUD15_HUMAN_Suiter_2020,NUD15_HUMAN,Q9NV35,NUDT15,164,exact_canonical,0.0,1.0,"VAMP-seq, drug sensitivity",Expression,1,2844,2844,0,0,163
+OBSCN_HUMAN_Tsuboyama_2023_1V1C,OBSCN_HUMAN,Q5VST9,OBSCN,65,substring_of_canonical,5601.0,1.0,cDNA display proteolysis,Stability,1,3197,1213,0,3,65
+OPSD_HUMAN_Wan_2019,OPSD_HUMAN,P08100,RHO,348,exact_canonical,0.0,1.0,Flow Cytometry Assay,Expression,1,165,165,0,72,109
+OTC_HUMAN_Lo_2023,OTC_HUMAN,P00480,OTC,354,exact_canonical,0.0,1.0,,Activity,1,1570,1570,0,43,322
+OTU7A_HUMAN_Tsuboyama_2023_2L2D,OTU7A_HUMAN,Q8TE49,OTUD7A,42,substring_of_canonical,23.0,1.0,cDNA display proteolysis,Stability,1,635,635,0,0,42
+P53_HUMAN_Giacomelli_2018_Null_Etoposide,P53_HUMAN,P04637,TP53,393,inferred_offset_high_identity,0.0,0.9974554707379135,Growth,OrganismalFitness,1,7467,7467,0,278,393
+P53_HUMAN_Giacomelli_2018_Null_Nutlin,P53_HUMAN,P04637,TP53,393,inferred_offset_high_identity,0.0,0.9974554707379135,Growth,OrganismalFitness,-1,7467,7467,0,278,393
+P53_HUMAN_Giacomelli_2018_WT_Nutlin,P53_HUMAN,P04637,TP53,393,inferred_offset_high_identity,0.0,0.9974554707379135,Growth,OrganismalFitness,-1,7467,7467,0,278,393
+P53_HUMAN_Kotler_2018,P53_HUMAN,P04637,TP53,393,exact_canonical,0.0,1.0,Growth,OrganismalFitness,-1,1048,1048,0,215,190
+PAI1_HUMAN_Huttinger_2021,PAI1_HUMAN,P05121,SERPINE1,402,exact_canonical,0.0,1.0,phage fitness,Activity,1,5345,5345,0,0,379
+PIN1_HUMAN_Tsuboyama_2023_1I6C,PIN1_HUMAN,Q13526,PIN1,39,substring_of_canonical,5.0,1.0,cDNA display proteolysis,Stability,1,802,686,0,0,39
+PITX2_HUMAN_Tsuboyama_2023_2L7M,PITX2_HUMAN,Q99697,PITX2,52,inferred_offset_high_identity,89.0,0.9807692307692307,cDNA display proteolysis,Stability,1,1824,938,0,4,52
+PKN1_HUMAN_Tsuboyama_2023_1URF,PKN1_HUMAN,Q16512,PKN1,71,inferred_offset_high_identity,118.0,0.9577464788732394,cDNA display proteolysis,Stability,1,1301,1301,0,0,71
+PPARG_HUMAN_Majithia_2016,PPARG_HUMAN,P37231,PPARG,505,exact_canonical,0.0,1.0,FACS,Activity,1,9576,9576,0,1,504
+PPM1D_HUMAN_Miller_2022,PPM1D_HUMAN,O15297,PPM1D,605,exact_canonical,0.0,1.0,quantification and selection of GFP-positive cells by flow cytometry after DNA damage induced by daunorubicin,OrganismalFitness,1,7889,7889,0,8,420
+PR40A_HUMAN_Tsuboyama_2023_1UZC,PR40A_HUMAN,O75400,PRPF40A,63,substring_of_canonical,386.0,1.0,cDNA display proteolysis,Stability,1,2033,1163,0,0,63
+PRKN_HUMAN_Clausen_2023,PRKN_HUMAN,O60260,PRKN,465,exact_canonical,0.0,1.0,FACS,Expression,1,8756,8756,0,18,465
+PTEN_HUMAN_Matreyek_2021,PTEN_HUMAN,P60484,PTEN,403,exact_canonical,0.0,1.0,Protein stability,Expression,1,5083,5083,0,139,383
+PTEN_HUMAN_Mighell_2018,PTEN_HUMAN,P60484,PTEN,403,exact_canonical,0.0,1.0,lipid phosphatase activity,Activity,1,7260,7260,0,187,403
+Q53Z42_HUMAN_McShan_2019_binding-TAPBPR,Q53Z42_HUMAN,,,365,no_uniprot_entry,,,,Binding,1,3344,3344,0,0,180
+Q53Z42_HUMAN_McShan_2019_expression,Q53Z42_HUMAN,,,365,no_uniprot_entry,,,,Expression,1,3344,3344,0,0,180
+RAF1_HUMAN_Zinkus-Boltz_2019,RAF1_HUMAN,P04049,RAF1,648,exact_canonical,0.0,1.0,binding assays,OrganismalFitness,1,297,297,0,1,39
+RASH_HUMAN_Bandaru_2017,RASH_HUMAN,P01112,HRAS,189,exact_canonical,0.0,1.0,activity,Activity,1,3134,3134,0,20,165
+RASK_HUMAN_Weng_2022_abundance,RASK_HUMAN,P01116,KRAS,188,inferred_offset_high_identity,0.0,0.8882978723404256,,Expression,1,26012,3066,0,35,184
+RASK_HUMAN_Weng_2022_binding-DARPin_K55,RASK_HUMAN,P01116,KRAS,188,inferred_offset_high_identity,0.0,0.8882978723404256,,Binding,1,24873,3084,0,35,185
+RBP1_HUMAN_Tsuboyama_2023_2KWH,RBP1_HUMAN,Q15311,RALBP1,52,inferred_offset_high_identity,392.0,0.9807692307692307,cDNA display proteolysis,Stability,1,1332,975,0,0,52
+RD23A_HUMAN_Tsuboyama_2023_1IFY,RD23A_HUMAN,P54725,RAD23A,44,substring_of_canonical,160.0,1.0,cDNA display proteolysis,Stability,1,1019,798,0,0,44
+S22A1_HUMAN_Yee_2023_abundance,S22A1_HUMAN,O15245,SLC22A1,553,substring_of_canonical,1.0,1.0,FACS,Expression,1,9803,9803,0,0,547
+S22A1_HUMAN_Yee_2023_activity,S22A1_HUMAN,O15245,SLC22A1,553,substring_of_canonical,1.0,1.0,Growth,Activity,-1,10094,10094,0,0,547
+SC6A4_HUMAN_Young_2021,SC6A4_HUMAN,P31645,SLC6A4,630,exact_canonical,0.0,1.0,Fluorescence,Activity,1,11576,11576,0,1,612
+SCN5A_HUMAN_Glazer_2019,SCN5A_HUMAN,Q14524,SCN5A,2016,exact_canonical,0.0,1.0,,OrganismalFitness,-1,224,224,0,3,12
+SERC_HUMAN_Xie_2023,SERC_HUMAN,Q9Y617,PSAT1,370,exact_canonical,0.0,1.0,,OrganismalFitness,1,1914,1914,0,3,366
+SHOC2_HUMAN_Kwon_2022,SHOC2_HUMAN,Q9UQ13,SHOC2,582,exact_canonical,0.0,1.0,Survival (dosed with trametinib),OrganismalFitness,1,10972,10972,0,8,578
+SOX30_HUMAN_Tsuboyama_2023_7JJK,SOX30_HUMAN,O94993,SOX30,57,substring_of_canonical,338.0,1.0,cDNA display proteolysis,Stability,1,1010,1010,0,0,57
+SRBS1_HUMAN_Tsuboyama_2023_2O2W,SRBS1_HUMAN,Q9BX66,SORBS1,67,inferred_offset_high_identity,863.0,0.9104477611940298,cDNA display proteolysis,Stability,1,1556,1211,0,0,67
+SRC_HUMAN_Ahler_2019,SRC_HUMAN,P12931,SRC,536,exact_canonical,0.0,1.0,Growth,Activity,1,3372,3372,0,0,246
+SRC_HUMAN_Chakraborty_2023_binding-DAS_25uM,SRC_HUMAN,P12931,SRC,536,exact_canonical,0.0,1.0,,Activity,1,3637,3637,0,1,247
+SRC_HUMAN_Nguyen_2022,SRC_HUMAN,P12931,SRC,536,exact_canonical,0.0,1.0,,OrganismalFitness,-1,3366,3366,0,0,246
+SUMO1_HUMAN_Weile_2017,SUMO1_HUMAN,P63165,SUMO1,101,exact_canonical,0.0,1.0,complementation,OrganismalFitness,1,1700,1700,0,0,96
+SYUA_HUMAN_Newberry_2020,SYUA_HUMAN,P37840,SNCA,140,inferred_offset_high_identity,0.0,0.9571428571428572,Growth,OrganismalFitness,-1,2497,2497,0,3,139
+TADBP_HUMAN_Bolognesi_2019,TADBP_HUMAN,Q13148,TARDBP,414,exact_canonical,0.0,1.0,Growth,OrganismalFitness,1,1196,1196,0,5,84
+TNKS2_HUMAN_Tsuboyama_2023_5JRT,TNKS2_HUMAN,Q9H2K2,TNKS2,59,inferred_offset_high_identity,875.0,0.9661016949152542,cDNA display proteolysis,Stability,1,1479,1118,0,0,59
+TPK1_HUMAN_Weile_2017,TPK1_HUMAN,Q9H3S4,TPK1,243,exact_canonical,0.0,1.0,complementation,OrganismalFitness,1,3181,3181,0,2,241
+TPMT_HUMAN_Matreyek_2018,TPMT_HUMAN,P51580,TPMT,245,exact_canonical,0.0,1.0,Protein stability,Expression,1,3648,3648,0,0,241
+TPOR_HUMAN_Bridgford_2020,TPOR_HUMAN,P40238,MPL,635,inferred_offset_high_identity,0.0,0.9984251968503937,Growth,OrganismalFitness,1,562,562,0,0,31
+UBC9_HUMAN_Weile_2017,UBC9_HUMAN,P63279,UBE2I,159,inferred_offset_high_identity,0.0,1.0,complementation,OrganismalFitness,1,2563,2563,0,0,158
+UBE4B_HUMAN_Tsuboyama_2023_3L1X,UBE4B_HUMAN,O95155,UBE4B,69,substring_of_canonical,1226.0,1.0,cDNA display proteolysis,Stability,1,3622,1118,0,0,69
+UBR5_HUMAN_Tsuboyama_2023_1I2T,UBR5_HUMAN,O95071,UBR5,58,substring_of_canonical,2392.0,1.0,cDNA display proteolysis,Stability,1,1453,1094,0,0,58
+VKOR1_HUMAN_Chiasson_2020_abundance,VKOR1_HUMAN,Q9BQB6,VKORC1,163,exact_canonical,0.0,1.0,Fluorescence,Expression,1,2695,2695,0,1,162
+VKOR1_HUMAN_Chiasson_2020_activity,VKOR1_HUMAN,Q9BQB6,VKORC1,163,exact_canonical,0.0,1.0,enzymatic activity,Activity,1,697,697,0,0,152
+YAP1_HUMAN_Araya_2012,YAP1_HUMAN,P46937,YAP1,504,exact_canonical,0.0,1.0,Binding,Binding,1,10075,362,0,0,33

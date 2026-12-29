@@ -1,0 +1,44 @@
+{
+  "n": 66133,
+  "n_genes": 7422,
+  "prevalence": 0.3861612205706682,
+  "splits": "GroupKFold(5) gene-disjoint (original train_phase2 protocol), identical 8M vs 35M",
+  "sizes": {
+    "8m": {
+      "zero_shot_wt_log_odds": {
+        "auroc": 0.6443,
+        "auprc": 0.611
+      },
+      "embeddings_only": {
+        "auroc": 0.8913,
+        "auprc": 0.8434,
+        "mcc_at_0.5": 0.594,
+        "train_seconds_5fold": 327.6
+      },
+      "combined": {
+        "auroc": 0.896,
+        "auprc": 0.8496,
+        "mcc_at_0.5": 0.6061,
+        "train_seconds_5fold": 326.8
+      }
+    },
+    "35m": {
+      "zero_shot_wt_log_odds": {
+        "auroc": 0.7231,
+        "auprc": 0.7056
+      },
+      "embeddings_only": {
+        "auroc": 0.9092,
+        "auprc": 0.8722,
+        "mcc_at_0.5": 0.6362,
+        "train_seconds_5fold": 470.8
+      },
+      "combined": {
+        "auroc": 0.9122,
+        "auprc": 0.8758,
+        "mcc_at_0.5": 0.6465,
+        "train_seconds_5fold": 500.7
+      }
+    }
+  }
+}

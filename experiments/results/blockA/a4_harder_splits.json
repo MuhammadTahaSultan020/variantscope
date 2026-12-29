@@ -1,0 +1,101 @@
+{
+  "method": "A4: Harder splits, combined LightGBM.\n- Position-disjoint: group = gene+protein position. This is also the\n  codon-disjoint grouping at protein level: one codon encodes each residue\n  position in the canonical transcript used for WT validation, so holding out\n  gene+position holds out that codon; no separate run (identical grouping).\n  Caveat: alternative transcripts/isoforms could in principle place a\n  different codon at the same gene+position label; match_type isoform/alias\n  rows (5.1%) make exact genomic-codon identity approximate.\n- Homology/family-disjoint proxy: per-gene fingerprint = mean of mean_hidden\n  over the gene's variants, L2-normalised; spherical KMeans (k=200, seed 42)\n  on fingerprints; GroupKFold-style balanced assignment by cluster. This is\n  an embedding-similarity proxy, NOT curated gene families/paralogues:\n  fingerprints average over ascertained variant windows only, and ESM\n  similarity conflates fold, function and composition. It removes close\n  embedding neighbours from train, which is stricter than gene-disjoint in\n  that specific sense; true family leakage may remain.\n- Chromosome holdout: reuses existing repo OOF (results/oof_phase2.npz,\n  combined LightGBM, chromosome-grouped folds from train_phase2.py) and\n  verifies it reproduces metrics_phase2.json; not retrained.\n",
+  "results": {
+    "position_disjoint": {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.9410781772053076,
+      "auprc": 0.915047147175104,
+      "sens_at_90spec": 0.8217949721982928,
+      "sens_at_95spec": 0.7128201112068291,
+      "mcc_at_0.5": 0.7242836213116582,
+      "brier": 0.09431600646385926,
+      "accuracy_at_0.5": 0.8681898598279225,
+      "n_groups": 59872,
+      "note": "group=gene+protein position; identical grouping to codon-disjoint at protein level (one codon per residue in canonical transcript)"
+    },
+    "homology_cluster_disjoint": {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.8760286637473625,
+      "auprc": 0.8135036139268669,
+      "sens_at_90spec": 0.6119899757224528,
+      "sens_at_95spec": 0.461625812514684,
+      "mcc_at_0.5": 0.5497863396359911,
+      "brier": 0.14363002903525643,
+      "accuracy_at_0.5": 0.7908457199885081,
+      "n_clusters": 200,
+      "cluster_gene_count": {
+        "min": 1,
+        "median": 23.0,
+        "max": 171
+      },
+      "gene_nn_cosine_sample1000": {
+        "median": 0.9850111804933427,
+        "q90": 0.9936700672132188,
+        "max": 1.0000000000000004
+      },
+      "note": "per-gene mean of mean_hidden, L2-normalised, KMeans k=200 seed 42; embedding-similarity proxy, not curated families/paralogues"
+    },
+    "chromosome_holdout_existing": {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.8926079316042764,
+      "auprc": 0.8458840022957235,
+      "sens_at_90spec": 0.669786200955439,
+      "sens_at_95spec": 0.5279583365964445,
+      "mcc_at_0.5": 0.5994108665992182,
+      "brier": 0.12965839989796446,
+      "accuracy_at_0.5": 0.812816596857847,
+      "chromosome_folds": [
+        [
+          "1",
+          "16",
+          "10",
+          "13"
+        ],
+        [
+          "2",
+          "7",
+          "6",
+          "20",
+          "Y",
+          "MT"
+        ],
+        [
+          "X",
+          "3",
+          "5",
+          "4",
+          "21"
+        ],
+        [
+          "17",
+          "11",
+          "15",
+          "8",
+          "18"
+        ],
+        [
+          "12",
+          "19",
+          "9",
+          "14",
+          "22"
+        ]
+      ],
+      "note": "existing repo OOF reused (train_phase2.py), verified vs metrics_phase2.json"
+    },
+    "gene_disjoint_reference_repeat1": {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.8949255003141605,
+      "auprc": 0.8486142626856161,
+      "sens_at_90spec": 0.6737802490406453,
+      "sens_at_95spec": 0.5358681180985199,
+      "mcc_at_0.5": 0.6035675991748948,
+      "brier": 0.1283455483192998,
+      "accuracy_at_0.5": 0.8147823325722408
+    }
+  }
+}

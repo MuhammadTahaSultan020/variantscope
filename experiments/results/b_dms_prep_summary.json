@@ -1,0 +1,28 @@
+{
+  "source": "ProteinGym v1.3 DMS_ProteinGym_substitutions.zip",
+  "url": "https://marks.hms.harvard.edu/proteingym/ProteinGym_v1.3/DMS_ProteinGym_substitutions.zip",
+  "zip_sha256": "3a83766254ac9ac9984ec25cb73c6e010ea4418f5e35f143933e6b6e6473b921",
+  "zip_size_bytes": 43021128,
+  "licence": "MIT (repo LICENSE); individual assays cite original papers (assays.bib)",
+  "downloaded": "2026-12-27",
+  "n_assays_total": 217,
+  "n_human_assays": 96,
+  "n_human_single_valid_variants": 329664,
+  "n_unique_wt_positions_by_seq": 17033,
+  "n_unique_mutant_tasks_by_seq": 269066,
+  "n_clinvar_overlap_gene": 2735,
+  "n_clinvar_overlap_accession": 2739,
+  "map_type_counts_assays": {
+    "exact_canonical": 56,
+    "inferred_offset_high_identity": 22,
+    "substring_of_canonical": 16,
+    "no_uniprot_entry": 2
+  },
+  "map_type_counts_variants": {
+    "exact_canonical": 231599,
+    "inferred_offset_high_identity": 52404,
+    "substring_of_canonical": 38973,
+    "no_uniprot_entry": 6688
+  },
+  "dms_score_direction": "higher DMS_score = higher fitness (harmonised)"
+}

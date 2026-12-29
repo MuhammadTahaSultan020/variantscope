@@ -7,3 +7,9 @@ __pycache__/
 *.pyc
 .venv/
 results/oof_phase2.npz
+experiments/data/*
+!experiments/data/README.md
+experiments/results/**/*.npz
+experiments/results/*.txt
+experiments/**/*.onnx
+*.npz
