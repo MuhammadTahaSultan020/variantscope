@@ -63,3 +63,6 @@ External example genes, replicating the demo lookup (gene_exact, reviewed, human
 Script: scripts/qc_report_export.js. It calls buildReportFields, the same function the report button uses, with the on-screen values from the browser test for TP53 R248Q and APC R99W. ESM2 log-odds and delta norm were not recorded in the browser test, so harness values were used for those two fields only. Sample outputs are in qc-reports/TP53_R248Q-report.txt and qc-reports/APC_R99W-report.txt.
 
 Checks passed for both reports: probability matches the on-screen p(pathogenic), percentage matches, accession matches, training-gene status matches, predicted class matches, probability convention is explicit, and the research-only disclaimer is present. The static report sections in variantscope.html carry the model and ClinVar snapshot, evaluation performance, limitations and the same disclaimer.
+
+## Freeze for supervisor demonstration, 2026-12-29
+Tag: supervisor-demo-2026-12-29 on MuhammadTahaSultan020/variantscope and MuhammadTahaSultan020/MuhammadTahaSultan020.github.io. Demo.js v6, sha256 1ba8bb3438041d54f0f72a5f81b6e6272da7ed954a98766fa4cc8b34e0df3640, identical local, live and GitHub raw. Germline origin audit and sensitivity added before freeze (see REVIEW-FIX-LOG.md). Final commit SHAs are the tagged commits; verify with git ls-remote or GitHub tags page.
