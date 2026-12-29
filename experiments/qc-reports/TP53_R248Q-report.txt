@@ -1,0 +1,11 @@
+rep-title: VariantScope prediction report: TP53 p.R248Q
+rep-date: Generated 2026-12-29 in the browser. Research use only.
+rep-variant: TP53 p.R248Q (reference R, position 248, mutant Q)
+rep-accession: P04637. Canonical isoform (bundled sequence, verified against the UniProt reviewed entry). Source: bundled sequence. Length 393 amino acids.
+rep-validation: Passed. Position 248 is R in P04637.
+rep-class: Pathogenic at threshold 0.50, because p(pathogenic) = 0.922 is at or above 0.50. Score band: High model score towards pathogenic classification.
+rep-prob: p(pathogenic) = 0.922, the model-estimated probability of pathogenic classification under the research evaluation setting. This is always the pathogenic probability, never the benign probability. The predicted class is pathogenic because the value is at or above the 0.50 threshold.
+rep-raw: 0.935 before Platt calibration. This raw score is also on the pathogenic side of the scale.
+rep-esm: ESM2 zero-shot log-odds -2.50; embedding delta norm 1.25; BLOSUM62 1; Grantham distance 43.
+rep-training: Gene represented in training data. The deployment model was retrained on the complete modelling dataset, so this is not evidence of unseen-gene generalisation.
+disclaimer: Research only. This report is not a clinical result, not a diagnosis, and not a basis for medical decisions. The displayed probability should not be interpreted as a clinical risk estimate.
