@@ -45,6 +45,7 @@ in `../data/processed/data_card.json` and
 | Identical-split baselines incl. gene null | `scripts/a3_baselines.py` | `results/blockA/a3_baselines.csv`, `a3_baselines.json` |
 | Harder splits (position, chromosome, embedding-cluster) | `scripts/a4_harder_splits.py` | `results/blockA/a4_harder_splits.csv`, `a4_harder_splits.json`, `a4_gene_clusters.csv` |
 | Calibration (A5) | `scripts/a5_calibration.py` | `results/blockA/a5_calibration.json`, `a5_calibration_per_seed.csv`, `a5_reliability.csv`, `a5_prevalence_shift.csv`, `a5_abstention.csv` |
+| Nested calibration (A7) | `scripts/a7_nested_calibration.py` | `results/blockA/a7_nested_calibration.json`, `a7_nested_calibration_per_fold.csv` |
 | Error analysis | `scripts/a6_error_analysis.py` | `results/blockA/a6_error_analysis.csv`, `a6_error_analysis.json`, `a6_gene_brier_ge25.csv` |
 | Temporal proxy validation | `scripts/b_temporal.py` | `results/b_temporal_metrics.json`, `b_temporal_metrics.csv`, `splits/b_temporal_split_allele_ids.csv.gz` |
 | ProteinGym DMS check | `scripts/b_dms_prep.py`, `b_dms_zeroshot.py`, `b_dms_embed_score.py` | `results/b_dms_combined_summary.json`, `b_dms_combined_per_assay.csv`, `b_dms_zeroshot_summary.json`, `b_dms_assays.csv` |
@@ -56,7 +57,7 @@ Calibration headline, stated honestly: Platt scaling fitted on
 calibration genes and tested on disjoint genes gave a per-seed mean ECE
 of 0.0156 (SD 0.0059) across 5 seeds. The pooled ECE across seeds was
 0.0056. Pooling cancels bin errors and test variants can recur across
-seeds, so the per-seed mean is the better single-split estimate.
+seeds, so the per-seed mean is the better single-split estimate. Nested gene-disjoint calibration (outer 5 folds untouched, Platt and isotonic fitted on inner out-of-fold predictions within outer-train genes only): uncalibrated ECE per-fold mean 0.0323 (SD 0.0077), Platt 0.0159 (SD 0.0038), isotonic 0.0161 (SD 0.0040); pooled Platt ECE 0.0121, gene-cluster bootstrap 95% CI [0.0063, 0.0255]; Brier 0.1286 to 0.1273 (Platt). ECE difference Platt minus uncalibrated pooled -0.0182, 95% CI [-0.0344, +0.0023], so the improvement is consistent across folds but not a clean significant win by gene-cluster bootstrap. Nested per-fold Platt ECE matches A5 per-seed mean, confirming A5 was not inflated. The shipped demo Platt calibrator is fitted on gene-disjoint out-of-fold predictions for deployment; that fit is not an independent calibration estimate.
 
 Split assignments are in `splits/fold_assignments.csv.gz`: allele ID and
 gene for all 66,133 modelled variants, A1 fold for each of 5 repeats,
