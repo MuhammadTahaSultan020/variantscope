@@ -1,0 +1,628 @@
+{
+  "method": "A7: Nested gene-disjoint calibration evaluation.\n\nPurpose: an independent estimate of calibration performance in which no\nvariant or gene used to fit a calibrator is used to evaluate it, and no\nouter-test gene influences model training or calibrator fitting in any way.\n\nProtocol (fixed seeds, documented here and in the output JSON):\n- Data: combined features (AA 56 + ESM2-8M delta/mean/logodds 641 = 697),\n  66,133 WT-validated ClinVar missense variants, 7,422 genes, loaded via\n  common.load_all. LightGBM hyper-parameters via common.make_lgbm.\n- Outer loop: 5 gene-disjoint folds from common.balanced_group_folds with\n  seed OUTER_SEED = 1 (same partition seed as A1 repeat 1). Each variant\n  appears in exactly one outer test fold, so pooled outer predictions form\n  a complete out-of-fold set with no recurrence across folds.\n- Inner loop: for outer fold f, the outer-train genes only are split into\n  5 gene-disjoint inner folds with balanced_group_folds seed 1000 + f.\n  One LightGBM is trained per inner fold (model seed 7000 + 10*f + inner),\n  giving inner out-of-fold raw probabilities for every outer-train variant.\n  Platt scaling (logistic regression on the logit of the raw probability,\n  C = 1e6, as in A5) and isotonic regression (out_of_bounds = clip, as in\n  A5) are fitted on those inner OOF probabilities against outer-train\n  labels. Outer-test genes are absent from all of this.\n- Outer model: one LightGBM (model seed 7100 + f) trained on all\n  outer-train variants, raw probabilities predicted on the outer test\n  fold, then the inner-fitted Platt and isotonic calibrators applied.\n- Metrics per outer fold and pooled, for uncalibrated / Platt / isotonic:\n  ECE with 10 equal-width bins (same definition as A5), Brier score,\n  calibration slope and intercept (logistic regression of y on logit(p)),\n  AUROC, AUPRC, MCC at 0.5 (plus the rest of common.metrics).\n- Uncertainty: gene-cluster bootstrap on the pooled outer predictions.\n  Genes (7,422 clusters) are resampled with replacement, all variants of a\n  sampled gene enter with that gene multiplicity as weight, 2000\n  replicates, seed 20261229. Percentile 95 percent intervals are reported\n  for ECE and Brier per method and for the ECE difference Platt minus\n  uncalibrated (also Brier differences, as a secondary readout).\n\nCheckpointing: results/blockA/a7_outer{fold}.npz per outer fold stores the\nouter fold assignment, train/test indices, inner fold assignment, raw\ninner OOF probabilities, raw and calibrated outer-test probabilities and\nthe fitted Platt coefficients. A rerun reuses a checkpoint only if the\nstored outer fold assignment matches the freshly computed one exactly.\n\nKnown approximation, stated plainly: inner OOF probabilities come from\nmodels trained on about 64 percent of the data, while the outer model is\ntrained on about 80 percent. The calibrator is therefore fitted to the\nscore distribution of slightly smaller training sets than the model it\ncalibrates. This is the standard nested cross-validation approximation\nand, if anything, makes the calibration estimate mildly pessimistic\nrather than optimistic.\n\nOutputs: results/blockA/a7_nested_calibration.json,\nresults/blockA/a7_nested_calibration_per_fold.csv,\nresults/blockA/a7_pooled_outer_predictions.npz.\n",
+  "protocol": {
+    "outer_folds": 5,
+    "outer_seed": 1,
+    "outer_partition": "balanced_group_folds(genes, y, 5, seed=1), same seed as A1 repeat 1",
+    "inner_folds": 5,
+    "inner_seed_rule": "balanced_group_folds on outer-train genes only, seed = 1000 + outer_fold",
+    "inner_model_seed_rule": "7000 + 10*outer_fold + inner_fold",
+    "outer_model_seed_rule": "7100 + outer_fold",
+    "features": "combined AA 56 + ESM2-8M delta/mean/logodds 641 = 697",
+    "lightgbm": "common.make_lgbm (n_estimators=500, lr=0.05, num_leaves=63, subsample=0.9 inactive without subsample_freq, colsample_bytree=0.25, class_weight=balanced, n_jobs=4)",
+    "platt": "LogisticRegression(C=1e6) on logit of raw probability, fitted on inner OOF",
+    "isotonic": "IsotonicRegression(out_of_bounds=clip), fitted on inner OOF",
+    "ece": "10 equal-width bins, same definition as A5",
+    "n_variants": 66133,
+    "n_genes": 7422,
+    "prevalence": 0.3861612205706682
+  },
+  "reviewer_claim_check": {
+    "a5": "A5 fitted Platt and isotonic on the calibration partition (20 percent of genes) and evaluated ECE on the disjoint test partition (a different 20 percent of genes), over 5 seeds. The A5 ECE was therefore not evaluated on the observations used to fit the calibrator.",
+    "export_demo": "repo/src/export_demo.py is a deployment fit: the final model is trained on all variants and Platt is fitted on gene-disjoint OOF probabilities with all labels. That is the correct way to build the shipped calibrator, but scoring that calibrator on the same OOF rows would not be an independent calibration estimate. No such ECE claim is made from export_demo.",
+    "a7": "This nested run is the independent estimate: calibrators are fitted on inner OOF predictions inside outer-train genes only and evaluated once on outer-test genes that neither the outer model nor the calibrator has seen."
+  },
+  "fold_info": [
+    {
+      "outer_fold": 0,
+      "n_test": 13111,
+      "n_test_genes": 1506,
+      "n_train": 53022,
+      "n_train_genes": 5916,
+      "test_prevalence": 0.392952482648158,
+      "inner_seed": 1000,
+      "platt_coef_on_logit": 0.8092461485717329,
+      "platt_intercept": 0.2395352907802209,
+      "inner_oof_ece10_raw": 0.04448811347163018
+    },
+    {
+      "outer_fold": 1,
+      "n_test": 13240,
+      "n_test_genes": 1494,
+      "n_train": 52893,
+      "n_train_genes": 5928,
+      "test_prevalence": 0.38542296072507554,
+      "inner_seed": 1001,
+      "platt_coef_on_logit": 0.8154684439701008,
+      "platt_intercept": 0.19733138670452183,
+      "inner_oof_ece10_raw": 0.038255971534963615
+    },
+    {
+      "outer_fold": 2,
+      "n_test": 13244,
+      "n_test_genes": 1454,
+      "n_train": 52889,
+      "n_train_genes": 5968,
+      "test_prevalence": 0.3851555421322863,
+      "inner_seed": 1002,
+      "platt_coef_on_logit": 0.814589197776504,
+      "platt_intercept": 0.1952542390653608,
+      "inner_oof_ece10_raw": 0.03726409227487434
+    },
+    {
+      "outer_fold": 3,
+      "n_test": 13223,
+      "n_test_genes": 1468,
+      "n_train": 52910,
+      "n_train_genes": 5954,
+      "test_prevalence": 0.38637223020494593,
+      "inner_seed": 1003,
+      "platt_coef_on_logit": 0.8200952138689108,
+      "platt_intercept": 0.25820515665007526,
+      "inner_oof_ece10_raw": 0.042549928730912845
+    },
+    {
+      "outer_fold": 4,
+      "n_test": 13315,
+      "n_test_genes": 1500,
+      "n_train": 52818,
+      "n_train_genes": 5922,
+      "test_prevalence": 0.38099887345099515,
+      "inner_seed": 1004,
+      "platt_coef_on_logit": 0.8207299370343993,
+      "platt_intercept": 0.20259276871156506,
+      "inner_oof_ece10_raw": 0.038194935087949355
+    }
+  ],
+  "per_fold": [
+    {
+      "n": 13111,
+      "prevalence": 0.392952482648158,
+      "auroc": 0.8988858563960173,
+      "auprc": 0.8624938272163928,
+      "sens_at_90spec": 0.6859472049689441,
+      "sens_at_95spec": 0.5535714285714286,
+      "mcc_at_0.5": 0.6124041209044513,
+      "brier": 0.12621706703403834,
+      "accuracy_at_0.5": 0.8176340477461673,
+      "ece10": 0.035871532915173504,
+      "cal_slope": 0.8961729487033693,
+      "cal_intercept": 0.24996810278667225,
+      "outer_fold": 0,
+      "method": "uncalibrated",
+      "n_test_genes": 1506,
+      "n_train": 53022,
+      "n_train_genes": 5916
+    },
+    {
+      "n": 13111,
+      "prevalence": 0.392952482648158,
+      "auroc": 0.8988858563960173,
+      "auprc": 0.8624938272163928,
+      "sens_at_90spec": 0.6859472049689441,
+      "sens_at_95spec": 0.5535714285714286,
+      "mcc_at_0.5": 0.6215092185235485,
+      "brier": 0.1247811348802474,
+      "accuracy_at_0.5": 0.8204561055602166,
+      "ece10": 0.016307865369546926,
+      "cal_slope": 1.1074237268346239,
+      "cal_intercept": -0.015239630750084106,
+      "outer_fold": 0,
+      "method": "platt",
+      "n_test_genes": 1506,
+      "n_train": 53022,
+      "n_train_genes": 5916
+    },
+    {
+      "n": 13111,
+      "prevalence": 0.392952482648158,
+      "auroc": 0.8987441167817362,
+      "auprc": 0.8579783823734957,
+      "sens_at_90spec": 0.6851708074534162,
+      "sens_at_95spec": 0.5535714285714286,
+      "mcc_at_0.5": 0.6246987227043945,
+      "brier": 0.12495475378425709,
+      "accuracy_at_0.5": 0.8209137365570894,
+      "ece10": 0.017409837715100303,
+      "cal_slope": 1.1054836585419494,
+      "cal_intercept": -0.02075507076211457,
+      "outer_fold": 0,
+      "method": "isotonic",
+      "n_test_genes": 1506,
+      "n_train": 53022,
+      "n_train_genes": 5916
+    },
+    {
+      "n": 13240,
+      "prevalence": 0.38542296072507554,
+      "auroc": 0.9016431235125903,
+      "auprc": 0.852903116776495,
+      "sens_at_90spec": 0.6735253772290809,
+      "sens_at_95spec": 0.5441896923378405,
+      "mcc_at_0.5": 0.6029133264491741,
+      "brier": 0.1252820998917318,
+      "accuracy_at_0.5": 0.8146525679758309,
+      "ece10": 0.030133969473761388,
+      "cal_slope": 0.900641226817938,
+      "cal_intercept": 0.18647259828577345,
+      "outer_fold": 1,
+      "method": "uncalibrated",
+      "n_test_genes": 1494,
+      "n_train": 52893,
+      "n_train_genes": 5928
+    },
+    {
+      "n": 13240,
+      "prevalence": 0.38542296072507554,
+      "auroc": 0.9016431235125903,
+      "auprc": 0.852903116776495,
+      "sens_at_90spec": 0.6735253772290809,
+      "sens_at_95spec": 0.5441896923378405,
+      "mcc_at_0.5": 0.6128115422080971,
+      "brier": 0.12369195224195016,
+      "accuracy_at_0.5": 0.8175981873111783,
+      "ece10": 0.019698152155300002,
+      "cal_slope": 1.104476305273392,
+      "cal_intercept": -0.03143210873602939,
+      "outer_fold": 1,
+      "method": "platt",
+      "n_test_genes": 1494,
+      "n_train": 52893,
+      "n_train_genes": 5928
+    },
+    {
+      "n": 13240,
+      "prevalence": 0.38542296072507554,
+      "auroc": 0.9015629994583018,
+      "auprc": 0.8473956042051168,
+      "sens_at_90spec": 0.6605918087399569,
+      "sens_at_95spec": 0.5138154027042916,
+      "mcc_at_0.5": 0.6129172058351523,
+      "brier": 0.1237095112008775,
+      "accuracy_at_0.5": 0.8167673716012085,
+      "ece10": 0.017012567447883077,
+      "cal_slope": 1.094435501508966,
+      "cal_intercept": -0.03221784474464351,
+      "outer_fold": 1,
+      "method": "isotonic",
+      "n_test_genes": 1494,
+      "n_train": 52893,
+      "n_train_genes": 5928
+    },
+    {
+      "n": 13244,
+      "prevalence": 0.3851555421322863,
+      "auroc": 0.8806511753744687,
+      "auprc": 0.8294608730747777,
+      "sens_at_90spec": 0.631248774750049,
+      "sens_at_95spec": 0.4969613801215448,
+      "mcc_at_0.5": 0.5736762842065427,
+      "brier": 0.13771321343743148,
+      "accuracy_at_0.5": 0.8013440048323769,
+      "ece10": 0.04206354398360274,
+      "cal_slope": 0.7752806657450289,
+      "cal_intercept": 0.14154674152573232,
+      "outer_fold": 2,
+      "method": "uncalibrated",
+      "n_test_genes": 1454,
+      "n_train": 52889,
+      "n_train_genes": 5968
+    },
+    {
+      "n": 13244,
+      "prevalence": 0.3851555421322863,
+      "auroc": 0.8806511753744687,
+      "auprc": 0.8294608730747777,
+      "sens_at_90spec": 0.631248774750049,
+      "sens_at_95spec": 0.4969613801215448,
+      "mcc_at_0.5": 0.5811449698796828,
+      "brier": 0.13543898277678365,
+      "accuracy_at_0.5": 0.8027786167321052,
+      "ece10": 0.010083754731807549,
+      "cal_slope": 0.9516670912643347,
+      "cal_intercept": -0.04433361323495709,
+      "outer_fold": 2,
+      "method": "platt",
+      "n_test_genes": 1454,
+      "n_train": 52889,
+      "n_train_genes": 5968
+    },
+    {
+      "n": 13244,
+      "prevalence": 0.3851555421322863,
+      "auroc": 0.8804621290723168,
+      "auprc": 0.8235535418735117,
+      "sens_at_90spec": 0.6249754950009802,
+      "sens_at_95spec": 0.4910801803567928,
+      "mcc_at_0.5": 0.5834750197563641,
+      "brier": 0.1354421235142645,
+      "accuracy_at_0.5": 0.8027031108426457,
+      "ece10": 0.009495168676165504,
+      "cal_slope": 0.9423344465269218,
+      "cal_intercept": -0.04506382173664221,
+      "outer_fold": 2,
+      "method": "isotonic",
+      "n_test_genes": 1454,
+      "n_train": 52889,
+      "n_train_genes": 5968
+    },
+    {
+      "n": 13223,
+      "prevalence": 0.38637223020494593,
+      "auroc": 0.8910168241142695,
+      "auprc": 0.8435645244334867,
+      "sens_at_90spec": 0.6633392053239382,
+      "sens_at_95spec": 0.5141906439616363,
+      "mcc_at_0.5": 0.598179458502748,
+      "brier": 0.13043459862624415,
+      "accuracy_at_0.5": 0.8120698782424564,
+      "ece10": 0.03227678678411553,
+      "cal_slope": 0.8307140832665535,
+      "cal_intercept": 0.15056051461023204,
+      "outer_fold": 3,
+      "method": "uncalibrated",
+      "n_test_genes": 1468,
+      "n_train": 52910,
+      "n_train_genes": 5954
+    },
+    {
+      "n": 13223,
+      "prevalence": 0.38637223020494593,
+      "auroc": 0.8910168241142695,
+      "auprc": 0.8435645244334867,
+      "sens_at_90spec": 0.6633392053239382,
+      "sens_at_95spec": 0.5141906439616363,
+      "mcc_at_0.5": 0.6100618870455256,
+      "brier": 0.12938362460654632,
+      "accuracy_at_0.5": 0.8148680329728504,
+      "ece10": 0.014969695727592115,
+      "cal_slope": 1.0131689476287884,
+      "cal_intercept": -0.11052088538851237,
+      "outer_fold": 3,
+      "method": "platt",
+      "n_test_genes": 1468,
+      "n_train": 52910,
+      "n_train_genes": 5954
+    },
+    {
+      "n": 13223,
+      "prevalence": 0.38637223020494593,
+      "auroc": 0.8909000693918666,
+      "auprc": 0.8388787849554786,
+      "sens_at_90spec": 0.6465061655901351,
+      "sens_at_95spec": 0.4899197494617342,
+      "mcc_at_0.5": 0.6103228320467611,
+      "brier": 0.12959672694419203,
+      "accuracy_at_0.5": 0.8154730394010437,
+      "ece10": 0.016325669938489745,
+      "cal_slope": 1.0034812102684145,
+      "cal_intercept": -0.11020670733144078,
+      "outer_fold": 3,
+      "method": "isotonic",
+      "n_test_genes": 1468,
+      "n_train": 52910,
+      "n_train_genes": 5954
+    },
+    {
+      "n": 13315,
+      "prevalence": 0.38099887345099515,
+      "auroc": 0.9005344345762256,
+      "auprc": 0.8533924613457137,
+      "sens_at_90spec": 0.6915040410013799,
+      "sens_at_95spec": 0.5454366252710428,
+      "mcc_at_0.5": 0.6190015134836896,
+      "brier": 0.12336174316779129,
+      "accuracy_at_0.5": 0.8226811866316185,
+      "ece10": 0.02111814970836831,
+      "cal_slope": 0.8894158580707765,
+      "cal_intercept": 0.09774657724063504,
+      "outer_fold": 4,
+      "method": "uncalibrated",
+      "n_test_genes": 1500,
+      "n_train": 52818,
+      "n_train_genes": 5922
+    },
+    {
+      "n": 13315,
+      "prevalence": 0.38099887345099515,
+      "auroc": 0.9005344345762256,
+      "auprc": 0.8533924613457137,
+      "sens_at_90spec": 0.6915040410013799,
+      "sens_at_95spec": 0.5454366252710428,
+      "mcc_at_0.5": 0.6255891721991766,
+      "brier": 0.12335681768283906,
+      "accuracy_at_0.5": 0.8234322193015396,
+      "ece10": 0.018565849722593522,
+      "cal_slope": 1.0836526041307482,
+      "cal_intercept": -0.12175770070437246,
+      "outer_fold": 4,
+      "method": "platt",
+      "n_test_genes": 1500,
+      "n_train": 52818,
+      "n_train_genes": 5922
+    },
+    {
+      "n": 13315,
+      "prevalence": 0.38099887345099515,
+      "auroc": 0.9004647052332236,
+      "auprc": 0.8479799719974342,
+      "sens_at_90spec": 0.6877587226493199,
+      "sens_at_95spec": 0.5424797949931007,
+      "mcc_at_0.5": 0.6266906102017056,
+      "brier": 0.12346635035248882,
+      "accuracy_at_0.5": 0.8235824258355239,
+      "ece10": 0.020126880533711436,
+      "cal_slope": 1.0813218299693614,
+      "cal_intercept": -0.12188626087518172,
+      "outer_fold": 4,
+      "method": "isotonic",
+      "n_test_genes": 1500,
+      "n_train": 52818,
+      "n_train_genes": 5922
+    }
+  ],
+  "pooled_outer_oof": {
+    "uncalibrated": {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.8944815702551108,
+      "auprc": 0.8482528085367056,
+      "sens_at_90spec": 0.6685723235962096,
+      "sens_at_95spec": 0.5304252486490719,
+      "mcc_at_0.5": 0.6011912764726256,
+      "brier": 0.12860053339677796,
+      "accuracy_at_0.5": 0.813678496363389,
+      "ece10": 0.030301596498293743,
+      "cal_slope": 0.8552910054729903,
+      "cal_intercept": 0.16457323780403835,
+      "per_fold_mean_sd": {
+        "ece10": {
+          "mean": 0.032292796573004295,
+          "sd": 0.007710518498706224
+        },
+        "brier": {
+          "mean": 0.1286017444314474,
+          "sd": 0.005712761183291478
+        },
+        "cal_slope": {
+          "mean": 0.8584449565207333,
+          "sd": 0.05442523301653282
+        },
+        "cal_intercept": {
+          "mean": 0.16525890688980902,
+          "sd": 0.05692515425682382
+        },
+        "auroc": {
+          "mean": 0.8945462827947143,
+          "sd": 0.008811726530192278
+        },
+        "auprc": {
+          "mean": 0.8483629605693732,
+          "sd": 0.01250903862856427
+        },
+        "mcc_at_0.5": {
+          "mean": 0.6012349407093212,
+          "sd": 0.017407140724590413
+        }
+      }
+    },
+    "platt": {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.8944831338476392,
+      "auprc": 0.8482593212274333,
+      "sens_at_90spec": 0.6690030542720652,
+      "sens_at_95spec": 0.5314433393374579,
+      "mcc_at_0.5": 0.6101707570772746,
+      "brier": 0.1273309314655835,
+      "accuracy_at_0.5": 0.8158256846052652,
+      "ece10": 0.012068153182396324,
+      "cal_slope": 1.0483199444974227,
+      "cal_intercept": -0.06453010087961987,
+      "per_fold_mean_sd": {
+        "ece10": {
+          "mean": 0.015925063541368023,
+          "sd": 0.003754667190692125
+        },
+        "brier": {
+          "mean": 0.1273305024376733,
+          "sd": 0.005135446841573564
+        },
+        "cal_slope": {
+          "mean": 1.0520777350263775,
+          "sd": 0.06782689814812885
+        },
+        "cal_intercept": {
+          "mean": -0.06465678776279109,
+          "sd": 0.04827783092766912
+        },
+        "auroc": {
+          "mean": 0.8945462827947143,
+          "sd": 0.008811726530192278
+        },
+        "auprc": {
+          "mean": 0.8483629605693732,
+          "sd": 0.01250903862856427
+        },
+        "mcc_at_0.5": {
+          "mean": 0.6102233579712062,
+          "sd": 0.017433848684388336
+        }
+      }
+    },
+    "isotonic": {
+      "n": 66133,
+      "prevalence": 0.3861612205706682,
+      "auroc": 0.8942822821401726,
+      "auprc": 0.8468474789631117,
+      "sens_at_90spec": 0.6645782755110032,
+      "sens_at_95spec": 0.5267053019030464,
+      "mcc_at_0.5": 0.6116353022798262,
+      "brier": 0.1274341578986946,
+      "accuracy_at_0.5": 0.8158861687810927,
+      "ece10": 0.011123249344417493,
+      "cal_slope": 1.040842755338036,
+      "cal_intercept": -0.06540193807053478,
+      "per_fold_mean_sd": {
+        "ece10": {
+          "mean": 0.016074024862270015,
+          "sd": 0.003950809132891703
+        },
+        "brier": {
+          "mean": 0.127433893159216,
+          "sd": 0.005112928523269109
+        },
+        "cal_slope": {
+          "mean": 1.0454113293631226,
+          "sd": 0.07015090324413073
+        },
+        "cal_intercept": {
+          "mean": -0.06602594109000456,
+          "sd": 0.046648057190812185
+        },
+        "auroc": {
+          "mean": 0.894426803987489,
+          "sd": 0.008852552307225613
+        },
+        "auprc": {
+          "mean": 0.8431572570810074,
+          "sd": 0.01287923613913819
+        },
+        "mcc_at_0.5": {
+          "mean": 0.6116208781088756,
+          "sd": 0.01727484859678328
+        }
+      }
+    }
+  },
+  "gene_cluster_bootstrap": {
+    "reps": 2000,
+    "seed": 20261229,
+    "n_gene_clusters": 7422,
+    "unit": "gene (all variants of a resampled gene enter with its multiplicity)",
+    "interval": "percentile 95 percent",
+    "runtime_s": 1.7919814586639404,
+    "uncalibrated": {
+      "ece10": {
+        "mean": 0.031097306137524563,
+        "sd": 0.005162073319103243,
+        "ci95_lo": 0.022009462918719424,
+        "ci95_hi": 0.04246939727342832
+      },
+      "brier": {
+        "mean": 0.12864883683291872,
+        "sd": 0.003287986813180799,
+        "ci95_lo": 0.1225694129109656,
+        "ci95_hi": 0.1356568310961308
+      }
+    },
+    "platt": {
+      "ece10": {
+        "mean": 0.013806659661796075,
+        "sd": 0.005181218989924661,
+        "ci95_lo": 0.006302482419401931,
+        "ci95_hi": 0.02554920904842375
+      },
+      "brier": {
+        "mean": 0.1273817373515504,
+        "sd": 0.00275928898461401,
+        "ci95_lo": 0.1220719479983444,
+        "ci95_hi": 0.13317120883770767
+      }
+    },
+    "isotonic": {
+      "ece10": {
+        "mean": 0.01306689607423817,
+        "sd": 0.0049627873307015605,
+        "ci95_lo": 0.005671532989944913,
+        "ci95_hi": 0.024602023636275363
+      },
+      "brier": {
+        "mean": 0.12748477156026322,
+        "sd": 0.00275865873529085,
+        "ci95_lo": 0.12217192236102054,
+        "ci95_hi": 0.1333090494355948
+      }
+    },
+    "ece10_diff_platt_minus_uncalibrated": {
+      "mean": -0.017290646475728488,
+      "sd": 0.009833090957137563,
+      "ci95_lo": -0.034413749736510055,
+      "ci95_hi": 0.0023045787928321453
+    },
+    "ece10_diff_isotonic_minus_uncalibrated": {
+      "mean": -0.018030410063286397,
+      "sd": 0.009598701662637637,
+      "ci95_lo": -0.03497129361581107,
+      "ci95_hi": 0.0011607410180677247
+    },
+    "brier_diff_platt_minus_uncalibrated": {
+      "mean": -0.0012670994813683287,
+      "sd": 0.0007734388977849153,
+      "ci95_lo": -0.002878808335939036,
+      "ci95_hi": 0.0001631555406111133
+    },
+    "brier_diff_isotonic_minus_uncalibrated": {
+      "mean": -0.0011640652726554856,
+      "sd": 0.0007686543745240659,
+      "ci95_lo": -0.0027717680366684183,
+      "ci95_hi": 0.00029848049665451363
+    }
+  },
+  "comparison_to_a5": {
+    "uncalibrated": {
+      "a5_pooled_ece10": 0.04915259824723534,
+      "a5_pooled_brier": 0.13452580015747867,
+      "a5_per_seed_mean_ece10": 0.049797872167587055,
+      "a5_per_seed_sd_ece10": 0.008341942890771663,
+      "a5_per_seed_mean_brier": 0.1344887376675461,
+      "a7_pooled_ece10": 0.030301596498293743,
+      "a7_pooled_brier": 0.12860053339677796,
+      "a7_per_fold_mean_ece10": 0.032292796573004295,
+      "a7_per_fold_sd_ece10": 0.007710518498706224,
+      "a7_per_fold_mean_brier": 0.1286017444314474
+    },
+    "platt": {
+      "a5_pooled_ece10": 0.005590390950027271,
+      "a5_pooled_brier": 0.1311174484630504,
+      "a5_per_seed_mean_ece10": 0.015595181981571365,
+      "a5_per_seed_sd_ece10": 0.005875150285765433,
+      "a5_per_seed_mean_brier": 0.13108629983061265,
+      "a7_pooled_ece10": 0.012068153182396324,
+      "a7_pooled_brier": 0.1273309314655835,
+      "a7_per_fold_mean_ece10": 0.015925063541368023,
+      "a7_per_fold_sd_ece10": 0.003754667190692125,
+      "a7_per_fold_mean_brier": 0.1273305024376733
+    },
+    "isotonic": {
+      "a5_pooled_ece10": 0.008802703649320287,
+      "a5_pooled_brier": 0.13151690026487045,
+      "a5_per_seed_mean_ece10": 0.01781791761293084,
+      "a5_per_seed_sd_ece10": 0.005669111089174959,
+      "a5_per_seed_mean_brier": 0.13148487208392062,
+      "a7_pooled_ece10": 0.011123249344417493,
+      "a7_pooled_brier": 0.1274341578986946,
+      "a7_per_fold_mean_ece10": 0.016074024862270015,
+      "a7_per_fold_sd_ece10": 0.003950809132891703,
+      "a7_per_fold_mean_brier": 0.127433893159216
+    }
+  },
+  "caveats": [
+    "Single outer partition (seed 1); per-fold spread across 5 folds is shown, but a repeated nested run would be needed to average over partitions.",
+    "Inner OOF scores come from models trained on about 64 percent of variants, the outer model on about 80 percent, so the calibrator is fitted to a slightly different raw-score distribution than the one it calibrates. Standard nested approximation, mildly pessimistic if anything.",
+    "Pooled ECE is computed on all 66,133 outer-test predictions at once and is typically lower than the per-fold mean ECE, because signed bin errors cancel across folds and bin counts are larger. The per-fold mean is the closer analogue of a single-split headline; the pooled value is the better estimate for the full population of genes. Both are reported.",
+    "Bootstrap intervals resample genes conditional on the fitted models and calibrators. They capture gene-sampling uncertainty of the metrics, not refitting uncertainty.",
+    "Prevalence is the ClinVar ascertained prevalence (about 0.39). Calibration at screening prevalences is a separate question, covered by the A5 prevalence-shift reweighting."
+  ],
+  "runtime_s_this_invocation": 2053.2183294296265
+}
