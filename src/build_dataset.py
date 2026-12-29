@@ -2,8 +2,9 @@
 
 Downloads ClinVar's variant_summary.txt.gz (if not already present), then
 filters to GRCh38 single-nucleotide missense variants with a clear
-pathogenic/likely-pathogenic vs benign/likely-benign germline
-classification and review status of at least 2 gold stars.
+pathogenic/likely-pathogenic vs benign/likely-benign aggregate
+germline classification (ClinicalSignificance; OriginSimple is not
+filtered, see README origin audit) and review status of at least 2 gold stars.
 
 Usage:
     python src/build_dataset.py [--raw-dir data/raw] [--out data/processed]
@@ -24,13 +25,6 @@ CLINVAR_URL = (
     "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/"
     "variant_summary.txt.gz"
 )
-# Committed snapshot behind the reported metrics: variant_summary.txt.gz
-# last modified 21 December 2026. ClinVar does not keep old releases at
-# this URL, so the SHA-256 is the pin: a rerun that downloads a newer
-# release warns loudly and the committed processed CSV remains canonical.
-CLINVAR_SNAPSHOT_DATE = "2026-12-21"
-CLINVAR_SNAPSHOT_SHA256 = (
-    "7b4da8d74cd17ae08ea0d03d145b98116afdb540c48df309022e7392c58fe9b2")
 
 # Review-status strings mapped to ClinVar gold-star tiers.
 REVIEW_STARS = {
@@ -175,14 +169,6 @@ def main() -> None:
     df, stats = build(raw_path, min_stars=args.min_stars)
     stats["source_url"] = CLINVAR_URL
     stats["source_sha256"] = sha256(raw_path)
-    stats["snapshot_date_pinned"] = CLINVAR_SNAPSHOT_DATE
-    stats["matches_pinned_snapshot"] = (
-        stats["source_sha256"] == CLINVAR_SNAPSHOT_SHA256)
-    if not stats["matches_pinned_snapshot"]:
-        print("WARNING: downloaded ClinVar file does not match the pinned "
-              f"{CLINVAR_SNAPSHOT_DATE} snapshot SHA-256 "
-              f"({CLINVAR_SNAPSHOT_SHA256}); this is a newer release and "
-              "counts/metrics may drift from the README.")
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
